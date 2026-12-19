@@ -84,7 +84,14 @@ npm run panel-a-json -- "panel-de-control.md" "listado-cuentos.md" > datos/panel
 npm run importar -- datos/panel.json
 ```
 
-Lee las tablas de cuentos originales y populares y los textos de publicación («Nº 1 · …») del panel. Con `listado-cuentos.md` añade el origen de los cuentos populares y marca como «vídeo listo» los que están tachados en el listado. `datos/inicial.json` se generó así el 19-12-2026, añadiendo los textos de O16 y O17.
+Lee las tablas de cuentos originales y populares y los textos de publicación («Nº 1 · …») del panel. Con `listado-cuentos.md` añade el origen de los cuentos populares y marca como «vídeo listo» los que están tachados en el listado.
+
+## Datos incluidos
+
+- `datos/inicial.json`: todo lo que hay hasta el 19-12-2026 (O1–O17 y P1–P45), con los textos de publicación de O1–O17 y P1–P30. Úsalo en una instalación nueva.
+- `datos/populares-textos.json`: solo los textos de publicación de P1–P30 (TikTok, Shorts y YouTube, con capítulos y duraciones reales cuando existen), sacados de los guiones del proyecto. Si ya importaste `inicial.json` antes de esta versión, importa este archivo (modo fusionar) para añadirlos.
+
+En P4, P9, P26 y P29 el guion no tenía texto de TikTok, y en P14, P20 y P25 no tenía título ni descripción de YouTube: se han propuesto a partir de la otra plataforma y lo indica la nota de cada cuento. Los títulos de YouTube de más de 100 caracteres se han acortado quitando el segmento del medio.
 
 ## API
 
