@@ -1,0 +1,30 @@
+{
+  "name": "cuentosxmundo-dashboard",
+  "version": "1.0.0",
+  "description": "Panel local para seguir los cuentos y publicaciones de Cuentos por el mundo (SQLite + JSON).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "importar": "node scripts/importar.js",
+    "panel-a-json": "node scripts/panel-a-json.js",
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lpmagdiel/cuentosxmundo-dasboard.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/lpmagdiel/cuentosxmundo-dasboard/issues"
+  },
+  "homepage": "https://github.com/lpmagdiel/cuentosxmundo-dasboard#readme",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.22.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

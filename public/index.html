@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuentos por el mundo · Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌍</span>
+      <div>
+        <strong>Cuentos por el mundo</strong>
+        <small>Panel de publicaciones · @cuentosxmundo</small>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button data-view="resumen" class="active">Resumen</button>
+      <button data-view="cuentos">Cuentos</button>
+      <button data-view="calendario">Calendario</button>
+      <button data-view="datos">Importar / exportar</button>
+      <button data-view="ajustes">Ajustes</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- RESUMEN -->
+    <section id="view-resumen" class="view active">
+      <div class="cards" id="kpis"></div>
+      <div class="grid2">
+        <div class="panel"><h3>Listos para publicar</h3><ul class="list" id="listos"></ul></div>
+        <div class="panel"><h3>Próximas publicaciones</h3><ul class="list" id="proximas"></ul></div>
+        <div class="panel"><h3>Últimas publicadas</h3><ul class="list" id="ultimas"></ul></div>
+        <div class="panel"><h3>Más vistos</h3><ul class="list" id="top"></ul></div>
+      </div>
+      <div class="panel" id="avisos"></div>
+    </section>
+
+    <!-- CUENTOS -->
+    <section id="view-cuentos" class="view">
+      <div class="toolbar">
+        <input type="search" id="f-q" placeholder="Buscar por título, código o tema…">
+        <select id="f-serie"><option value="">Todas las series</option><option value="original">Aprende con Tico (originales)</option><option value="popular">Cuentos populares</option></select>
+        <select id="f-estado"><option value="">Todos los estados</option></select>
+        <button class="primary" id="btn-nuevo">+ Nuevo cuento</button>
+      </div>
+      <div class="table-wrap">
+        <table class="tabla" id="tabla-cuentos">
+          <thead><tr><th>Código</th><th>Título</th><th>Tema</th><th>Estado</th><th>Corto</th><th>YouTube</th><th>TikTok</th><th>Shorts</th><th>YouTube</th><th class="num">Vistas</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Haz clic en un cuento para ver y editar sus textos de publicación, fechas y métricas.</p>
+    </section>
+
+    <!-- CALENDARIO -->
+    <section id="view-calendario" class="view">
+      <div class="panel"><h3>Calendario de publicaciones</h3><div id="cal"></div></div>
+    </section>
+
+    <!-- IMPORTAR / EXPORTAR -->
+    <section id="view-datos" class="view">
+      <div class="grid2">
+        <div class="panel">
+          <h3>Importar JSON</h3>
+          <p>Elige un archivo <code>.json</code> o pega el contenido. Los cuentos se identifican por su <b>código</b> (O15, P27…): si ya existe se actualiza; si no, se crea.</p>
+          <input type="file" id="imp-file" accept=".json,application/json">
+          <textarea id="imp-text" rows="10" placeholder='{ "cuentos": [ { "codigo": "O18", "titulo": "…", "publicaciones": [ { "plataforma": "youtube", "titulo": "…" } ] } ] }'></textarea>
+          <div class="row">
+            <label><input type="radio" name="modo" value="fusionar" checked> Fusionar (actualiza y añade)</label>
+            <label><input type="radio" name="modo" value="reemplazar"> Reemplazar todo</label>
+          </div>
+          <button class="primary" id="btn-importar">Importar</button>
+          <pre id="imp-res" class="result"></pre>
+        </div>
+        <div class="panel">
+          <h3>Exportar</h3>
+          <p>Descarga todos los datos (cuentos, publicaciones, métricas y ajustes) en el mismo formato, para copia de seguridad o para editarlos y volver a importarlos.</p>
+          <a class="button primary" href="/api/exportar" download>Descargar JSON</a>
+          <h3 class="mt">Formato</h3>
+          <pre class="code">{
+  "cuentos": [
+    {
+      "codigo": "O15",
+      "titulo": "Tico y los sonidos del jardín",
+      "serie": "original",          // original | popular
+      "estado": "video",            // idea | guion | voces | video | publicado
+      "tema": "pájaro, abeja y rana",
+      "dur_corto": "2:19", "dur_youtube": "6:23",
+      "publicaciones": [
+        {
+          "plataforma": "youtube",  // tiktok | shorts | youtube
+          "estado": "programado",   // pendiente | programado | publicado
+          "titulo": "…", "descripcion": "…",
+          "capitulos": "0:00 …", "etiquetas": "…",
+          "fecha_programada": "2026-12-26T10:00",
+          "url": "https://…",
+          "metricas": [
+            { "fecha": "2026-12-28", "vistas": 120, "me_gusta": 9 }
+          ]
+        }
+      ]
+    }
+  ],
+  "ajustes": { "saldo_elevenlabs": "…" }
+}</pre>
+          <p class="hint">También acepta una lista de cuentos sola o un único cuento. Los campos que no aparecen no se tocan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="view-ajustes" class="view">
+      <div class="panel">
+        <h3>Ajustes y notas del canal</h3>
+        <p class="hint">Datos generales: saldo de ElevenLabs, voces, calendario… Deja un valor vacío para borrarlo.</p>
+        <div id="ajustes-list"></div>
+        <div class="row"><input id="aj-clave" placeholder="nueva clave (p. ej. saldo_elevenlabs)"><button id="aj-add">Añadir</button></div>
+        <button class="primary" id="aj-save">Guardar ajustes</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETALLE -->
+  <dialog id="detalle">
+    <form method="dialog" class="dlg-head">
+      <h2 id="d-titulo">Cuento</h2>
+      <button class="ghost" value="close" aria-label="Cerrar">✕</button>
+    </form>
+    <div class="dlg-body">
+      <div class="dtabs" id="d-tabs"></div>
+      <div id="d-content"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

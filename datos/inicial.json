@@ -1,0 +1,1031 @@
+{
+  "formato": "cuentosxmundo-dashboard",
+  "version": 1,
+  "ajustes": {
+    "calendario": "Un cuento original por semana, los viernes, en un día distinto de los cuentos populares para que no se pisen:\n\n- **Viernes (por la tarde, 18:00):** TikTok y Short del cuento.\n- **Sábado (por la mañana, 10:00):** vídeo largo de YouTube.\n\nOrden: 1 Arcoíris → 2 Merienda → 3 Pide ayuda → 4 Cómo se siente → 5 Formas → 6 Espera su turno → 7 Grande y pequeño → 8 Rutina → 9 Granja → 10 Lavarse las manos → 11 Partes del cuerpo → 12 El tiempo → 13 Hola y adiós. Cada uno repasa algo de los anteriores (los amigos se repiten; «Cómo se siente» amplía las emociones de «Pide ayuda»; «Grande y pequeño» vuelve a usar la pelota y el árbol). «La rutina de Tico» es tranquila y nocturna: si quieres, publícala por la tarde-noche.",
+    "estilo_visual": "«mezcla + color». Personajes geométricos (Tico con cabeza ovalada, bocas que hablan, saludos con la pata), fondo de bosque geométrico en pastel con color intermedio, pocos elementos y solo lo que se enseña en color vivo.",
+    "panel_actualizado": "19-12-2026 (O15 «Tico y los sonidos del jardín» hecho; O16 y O17 con guion).",
+    "saldo_elevenlabs": "Saldo ElevenLabs (19-12-2026): plan Starter, quedan unos 1.060 créditos (cada carácter gasta 0,5). Se renueva el 29-12-2026. El espacio gratis «Cuentos por el mundo» quedó bloqueado por ElevenLabs por «actividad inusual»: no usarlo.",
+    "voces": "ElevenLabs solo para los cuentos originales (Aprende con Tico); los cuentos populares siguen con las voces sintéticas gratuitas (Kokoro). ElevenLabs: plan Starter, 39.610 caracteres al mes (unos 30 minutos). Narradora: Daniela. Tico: Betty. Arcoíris: JosePlan. Rana: Isaak. Pollito y Coni: Natalia. Mariposa: Jaqueline. Cada cuento (corto + YouTube) gasta unos 2.500–4.000 caracteres."
+  },
+  "cuentos": [
+    {
+      "codigo": "O1",
+      "serie": "original",
+      "numero": 1,
+      "titulo": "Tico y el arcoíris sin colores",
+      "tema": "los colores",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:38",
+      "dur_youtube": "5:52",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "¡El arcoíris ha perdido sus colores! Ayuda a Tico a encontrarlos: rojo, amarillo, verde y azul 🌈 Un cuento tranquilo, con pausas para responder, para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #aprendeloscolores #colores #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Cuál es tu color favorito? 🌈",
+          "portada": "Tico de color al lado del arcoíris con la palabra del color."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y el arcoíris sin colores 🌈 Aprende los colores",
+          "descripcion": "El arcoíris ha perdido sus colores y Tico, el camaleón, los busca: rojo, amarillo, verde y azul. #Shorts #aprendeloscolores #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y el arcoíris sin colores 🌈 Aprende los colores con un cuento | Para niños pequeños | Cuentos por el mundo",
+          "descripcion": "¡El arcoíris ha perdido sus colores y Tico, el camaleón, va a buscarlos! Un cuento para aprender los colores (rojo, naranja, amarillo, verde, azul y morado), con pausas para responder, un momento para moverse y el juego «¿Dónde está Tico?».\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "aprender los colores, colores para niños, cuentos educativos, cuentos infantiles, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:16 El arcoíris gris\n0:58 Rojo\n1:22 Naranja\n1:48 Amarillo\n2:13 ¡A moverse!\n2:28 Verde\n2:56 Azul\n3:21 Morado\n3:46 El arcoíris vuelve\n4:23 ¿Dónde está Tico?\n5:03 Te toca a ti\n5:29 Hasta el próximo cuento",
+          "portada": "el arcoíris medio gris y medio de colores, sonriendo; abajo, Tico saludando; texto «¡AYUDA A TICO!»."
+        }
+      ]
+    },
+    {
+      "codigo": "O2",
+      "serie": "original",
+      "numero": 2,
+      "titulo": "Tico y la merienda",
+      "tema": "contar y sumar hasta 5",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:13",
+      "dur_youtube": "4:32",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Tico prepara una merienda y necesita cinco manzanas 🍎 ¿Le ayudas a contar y a sumar? Cuento tranquilo, con pausas para responder, para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #aprenderacontar #sumarparaniños #numeros #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Cuántos dedos tienes en una mano? ✋",
+          "portada": "el fotograma de «1 + 1 = 2»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y la merienda 🍎 Aprende a contar y sumar hasta 5",
+          "descripcion": "¡Tico necesita cinco manzanas para sus amigos! Cuenta y suma con él: 1 + 1, 2 + 1… Un cuento tranquilo para peques. #Shorts #aprenderacontar #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y la merienda 🍎 Aprende a contar y sumar hasta 5 con un cuento | Para niños pequeños | Cuentos por el mundo",
+          "descripcion": "¡Tico prepara una merienda para sus amigos y necesita cinco manzanas! Un cuento para aprender a contar hasta 5 y a sumar de forma divertida: 1 + 1, 2 + 1, 3 + 1, 4 + 1… y en el juego, 2 + 2 y 3 + 2. Con pausas para responder, un momento para saltar como la rana y un juego con los dedos.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "aprender a contar, sumar para niños, números del 1 al 5, cuentos educativos, cuentos infantiles, preescolar, matemáticas para niños, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:16 La merienda\n0:40 Uno más uno\n1:00 Dos más uno\n1:20 ¡A saltar!\n1:33 Tres más uno\n1:55 Cuatro más uno\n2:17 Llegan los amigos\n2:45 Juego: ¿cuántas son?\n3:20 Contamos juntos\n3:38 Te toca a ti\n4:09 Hasta el próximo cuento",
+          "portada": "la cesta con cinco manzanas en grande, Tico al lado sonriendo y el texto «1 + 1 = ?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O3",
+      "serie": "original",
+      "numero": 3,
+      "titulo": "Tico pide ayuda",
+      "tema": "comunicación",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:39",
+      "dur_youtube": "4:30",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Cuando algo es difícil, Tico dice las palabras mágicas: «¿Me ayudas, por favor?» 💬 Un cuento para aprender a pedir ayuda, dar las gracias y calmarse respirando. Para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #pedirayuda #emociones #comunicacion #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿A quién le pides ayuda tú en casa? 💛",
+          "portada": "el fotograma de Tico con el bocadillo «¿Me ayudas, por favor?»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico pide ayuda 💬 Las palabras mágicas: ¿me ayudas, por favor?",
+          "descripcion": "Tico aprende a pedir ayuda cuando algo es difícil, a dar las gracias y a respirar para calmarse. Cuento tranquilo para peques. #Shorts #pedirayuda #emociones #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico pide ayuda 💬 Aprende a pedir ayuda y a decir gracias | Emociones para niños pequeños | Cuentos por el mundo",
+          "descripcion": "A veces algo es difícil: la pelota se queda en el árbol, una piedra no se mueve, no encontramos el camino a casa… Tico aprende a nombrar lo que siente (enfadado, triste, asustado), a respirar como un globo y a decir las palabras mágicas: «¿Me ayudas, por favor?». Y siempre, siempre, ¡gracias!\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "pedir ayuda, emociones para niños, comunicación, habilidades sociales, cuentos educativos, cuentos infantiles, preescolar, autismo, tdah, respirar para calmarse, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:16 Las palabras mágicas\n0:30 La pelota\n1:13 La piedra\n1:52 Respira como un globo\n2:20 El camino a casa\n3:03 Tico ha aprendido\n3:13 Ahora ayuda Tico\n3:31 Juego: ¿qué dirías tú?\n3:47 Lo decimos juntos\n4:07 Hasta el próximo cuento",
+          "portada": "Tico mirando la pelota en el árbol, con el bocadillo grande «¿ME AYUDAS?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O4",
+      "serie": "original",
+      "numero": 4,
+      "titulo": "¿Cómo se siente Tico?",
+      "tema": "emociones",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:19",
+      "dur_youtube": "5:12",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Tico tiene muchas caras 😊😮😌 ¿Cómo se siente? Contento, sorprendido, en calma… Pon la cara con él y respira como un globo. Cuento tranquilo para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #emociones #emocionesparaniños #calma #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Cómo te sientes hoy? Responde con una carita 😊😮😌",
+          "portada": "el fotograma de «CONTENTO» con la cara amarilla."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "¿Cómo se siente Tico? 😊 Aprende las emociones: contento, sorpresa y calma",
+          "descripcion": "Tico pone caras y tú adivinas cómo se siente. Contento, sorprendido y en calma, y respirar como un globo. #Shorts #emociones #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "¿Cómo se siente Tico? 😊 Aprende las emociones con un cuento | Contento, sorpresa y calma | Cuentos por el mundo",
+          "descripcion": "Tico vuela su cometa (¡contento!), abre una caja con un globo (¡sorpresa!) y respira junto al estanque (¡calma!). Un cuento para poner nombre a lo que sentimos, poner la cara con Tico, respirar como un globo y repasar las seis caras: contento, sorprendido, en calma, enfadado, triste y asustado.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "emociones para niños, aprender emociones, contento, sorpresa, calma, respirar para calmarse, cuentos educativos, cuentos infantiles, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:22 Contento\n1:12 ¡A moverse!\n1:24 Sorpresa\n2:02 Calma\n2:48 Las seis caras\n3:29 Adivina la cara\n4:07 Juego: ¿cómo se siente?\n4:39 Te toca a ti\n4:49 Hasta el próximo cuento",
+          "portada": "Tico en el centro y tres caras redondas grandes (amarilla, rosa y verde); texto «¿CÓMO TE SIENTES?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O5",
+      "serie": "original",
+      "numero": 5,
+      "titulo": "Tico y las formas",
+      "tema": "formas",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:23",
+      "dur_youtube": "4:31",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Tico construye una casita 🏠 con un círculo, un cuadrado y un triángulo. ¿Le ayudas a encontrar las piezas? Cuento tranquilo para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #formasgeometricas #figurasparaniños #circulo #cuadrado #triangulo #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Qué cosa redonda hay en tu casa? ⚪",
+          "portada": "la casita terminada (cuadrado azul, tejado rojo y ventana amarilla)."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y las formas 🔺 Aprende el círculo, el cuadrado y el triángulo",
+          "descripcion": "Tico construye una casita con tres formas. Redondo, cuatro lados, tres esquinas… ¡Busca formas en casa! #Shorts #formas #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y las formas 🔺 Aprende el círculo, el cuadrado y el triángulo con un cuento | Para niños pequeños | Cuentos por el mundo",
+          "descripcion": "Tico quiere construir una casita, pero faltan las piezas. Un cuento para aprender tres formas: el círculo (redondo, sin esquinas), el cuadrado (cuatro lados iguales) y el triángulo (tres lados y tres esquinas). Contamos esquinas, dibujamos formas en el aire y jugamos a adivinar la forma de una rueda, una ventana o un trozo de queso.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "formas geométricas, figuras para niños, círculo, cuadrado, triángulo, cuentos educativos, cuentos infantiles, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:23 Círculo\n0:53 Cuadrado\n1:33 Triángulo\n2:10 La casita está terminada\n2:45 ¡A moverse!\n3:10 Juego: ¿qué forma es?\n3:42 Te toca a ti\n4:08 Hasta el próximo cuento",
+          "portada": "la casita de formas grande, Tico al lado y el texto «¿QUÉ FORMA ES?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O6",
+      "serie": "original",
+      "numero": 6,
+      "titulo": "Tico espera su turno",
+      "tema": "esperar y compartir",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:04",
+      "dur_youtube": "3:42",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Tico quiere el columpio ya… pero esperar es difícil. Su truco: respirar, pedir «¿Me toca después, por favor?» y contar hasta cinco 🖐️ Cuento tranquilo para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #esperarturno #compartir #habilidadessociales #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Contamos hasta cinco juntos? 🖐️ 1, 2, 3, 4, 5",
+          "portada": "el columpio con Pollito y Tico esperando, con el número 5."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico espera su turno 🖐️ Aprende a esperar y a compartir",
+          "descripcion": "Esperar es difícil. Tico respira, pide su turno y cuenta hasta cinco. Cuento tranquilo para peques. #Shorts #esperarturno #compartir #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico espera su turno 🖐️ Aprende a esperar y a compartir con un cuento | Para niños pequeños | Cuentos por el mundo",
+          "descripcion": "Pollito está en el columpio y Tico también quiere subir. Esperar es difícil, pero Tico tiene un truco: respira despacio, pide «¿Me toca después, por favor?» y cuenta hasta cinco. Después le toca ceder el turno a Rana y compartir su galleta con Pollito. Primero, después… ¡todos tienen su turno!\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "esperar turno, compartir, habilidades sociales, paciencia para niños, contar hasta cinco, cuentos educativos, cuentos infantiles, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:17 El columpio\n0:28 El truco de Tico\n0:45 Contamos hasta cinco\n1:04 Mientras espero\n1:19 ¡A moverse!\n1:39 Llega Rana\n2:09 Compartir\n2:22 Todos tienen su turno\n2:36 Juego: ¿de quién es el turno?\n2:52 Te toca a ti\n3:20 Hasta el próximo cuento",
+          "portada": "el columpio con Pollito, Tico mirando con la mano abierta y el texto «¿ME TOCA DESPUÉS?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O7",
+      "serie": "original",
+      "numero": 7,
+      "titulo": "Grande y pequeño, arriba y abajo",
+      "tema": "conceptos básicos",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "1:58",
+      "dur_youtube": "4:03",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "¿Cuál es la pelota grande? ¿Y la pequeña? ¿La mariposa está arriba o abajo? ⬆️⬇️ Juega con Tico a aprender conceptos básicos. Cuento tranquilo para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #grandeypequeño #arribayabajo #conceptosbasicos #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Qué es lo más grande de tu casa? 🏠",
+          "portada": "la pelota grande y la pequeña con la palabra «GRANDE»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Grande y pequeño, arriba y abajo ⬆️ Aprende con Tico",
+          "descripcion": "Pelotas grandes y pequeñas, una mariposa arriba y una mariquita abajo. Conceptos básicos con un cuento tranquilo. #Shorts #conceptosbasicos #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Grande y pequeño, arriba y abajo ⬆️ Conceptos básicos con un cuento | Para niños pequeños | Cuentos por el mundo",
+          "descripcion": "Tico sale de paseo y descubre que hay pelotas grandes y pequeñas, que Rana es grande y Pollito pequeño, y que en el árbol hay cosas arriba y cosas abajo. Nos hacemos grandes como un árbol y pequeños como una piedra, jugamos a manos arriba y manos abajo y buscamos cosas grandes y pequeñas en casa.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "grande y pequeño, arriba y abajo, conceptos básicos, opuestos para niños, cuentos educativos, cuentos infantiles, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:19 Grande y pequeño\n1:03 ¡A moverse!\n1:34 Arriba y abajo\n2:20 Juego: ¿arriba o abajo?\n2:42 Juego: ¿grande o pequeño?\n2:59 Lo decimos juntos\n3:16 Te toca a ti\n3:40 Hasta el próximo cuento",
+          "portada": "Tico entre una pelota enorme y una diminuta, con flechas arriba y abajo; texto «¿GRANDE O PEQUEÑO?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O8",
+      "serie": "original",
+      "numero": 8,
+      "titulo": "La rutina de Tico",
+      "tema": "rutinas",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "1:44",
+      "dur_youtube": "3:01",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Es hora de dormir 🌙 Tico sigue sus pasos: recoger, lavarse los dientes, pijama… ¡y a la cama! Cuento tranquilo para anticipar la rutina de la noche (también para peques con TDAH o autismo). Más cuentos en @cuentosxmundo #rutinadenoche #horadedormir #rutinasinfantiles #cuentoparadormir #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Cuál es tu paso favorito antes de dormir? 🌙",
+          "portada": "Tico con pijama de estrellas y las cuatro tarjetas arriba."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "La rutina de Tico 🌙 Los pasos para ir a dormir",
+          "descripcion": "Recoger, dientes, pijama y a dormir. Una rutina con tarjetas para anticipar la noche. #Shorts #rutinadenoche #cuentoparadormir"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "La rutina de Tico 🌙 Los pasos para ir a dormir | Cuento con tarjetas para niños pequeños | Cuentos por el mundo",
+          "descripcion": "Se hace de noche y Tico sigue sus pasos, siempre en el mismo orden: primero recoger los juguetes, después lavarse los dientes, después ponerse el pijama y, por último, a dormir. Con tarjetas visuales que se van marcando, para anticipar la rutina y que la hora de dormir sea más tranquila. Al final, un juego: ¿qué viene después?\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo muy tranquilo, música suave, estructura que se repite y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "rutina de noche, hora de dormir, rutinas para niños, agenda visual, pictogramas, cuento para dormir, cuentos educativos, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:14 Es de noche\n0:32 Primero: recoger\n0:42 Después: lavarse los dientes\n1:02 Después: el pijama\n1:20 Por último: a dormir\n1:34 Los pasos de Tico\n2:05 Juego: ¿qué viene después?\n2:23 Te toca a ti\n2:40 Hasta el próximo cuento",
+          "portada": "Tico dormido con pijama de estrellas bajo la luna y las cuatro tarjetas con check; texto «¡A DORMIR!»."
+        }
+      ]
+    },
+    {
+      "codigo": "O9",
+      "serie": "original",
+      "numero": 9,
+      "titulo": "Tico y los sonidos de la granja",
+      "tema": "animales",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:44",
+      "dur_youtube": "4:16",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Tico visita la granja: ¿quién hace muuu? ¿y beee? Escucha, adivina e imita a la vaca, la oveja, el gato, el perro y el pato 🐮🐑🐱🐶🦆 Más cuentos en @cuentosxmundo #sonidosdeanimales #animalesdelagranja #granja #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Cuál es tu animal favorito de la granja? 🐮🐑🐱🐶🦆",
+          "portada": "el fotograma de la vaca con la palabra «VACA»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y los sonidos de la granja 🐮 Aprende los animales de la granja y sus sonidos",
+          "descripcion": "¡Muuu, beee, miau, guau, cuac! Escucha, adivina e imita los sonidos de la granja con Tico. #Shorts #sonidosdeanimales #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y los sonidos de la granja 🐮 Aprende los animales de la granja y sus sonidos | Escuchar e imitar | Cuentos por el mundo",
+          "descripcion": "Tico va a la granja y escucha… ¿quién está ahí? Un cuento para conocer cinco animales (vaca, oveja, gato, perro y pato), escuchar su sonido y hacerlo con Tico. Caminamos como el pato, saltamos como la rana y jugamos a adivinar qué animal se esconde detrás del granero.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "sonidos de animales, animales de la granja, vaca, oveja, gato, perro, pato, imitar sonidos, estimulación del lenguaje, cuentos educativos, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:16 La granja\n0:27 Vaca\n0:52 Oveja\n1:17 ¡A moverse!\n1:34 Gato\n1:59 Perro\n2:23 Pato\n2:46 Todos juntos\n3:11 Juego: ¿quién es?\n3:38 Te toca a ti\n3:53 Hasta el próximo cuento",
+          "portada": "los cinco animales en fila delante del granero y Tico; texto «¿CÓMO HACE?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O10",
+      "serie": "original",
+      "numero": 10,
+      "titulo": "Tico se lava las manos",
+      "tema": "higiene",
+      "estilo": "Anterior",
+      "voces": "Kokoro",
+      "estado": "video",
+      "dur_corto": "1:49",
+      "dur_youtube": "3:01",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Agua, jabón, frotar, aclarar y secar 🧼 Tico se lava las manos paso a paso, con tarjetas para seguir el orden. Cuento tranquilo para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #lavarselasmanos #higieneinfantil #rutinas #agendavisual #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Cuándo te lavas tú las manos? 🧼",
+          "portada": "las cinco tarjetas con check y Tico con burbujas."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico se lava las manos 🧼 Aprende a lavarte las manos paso a paso",
+          "descripcion": "Agua, jabón, frotar, aclarar y secar. Los pasos de la higiene con tarjetas. #Shorts #lavarselasmanos #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico se lava las manos 🧼 Aprende a lavarte las manos paso a paso | Rutina con tarjetas | Cuentos por el mundo",
+          "descripcion": "Tico ha jugado en el jardín y antes de comer se lava las manos. Cinco pasos, siempre en el mismo orden y con tarjetas que se van marcando: agua, jabón, frotar (contando hasta diez), aclarar y secar. También: cuándo nos lavamos las manos y un juego de «¿qué viene después?».\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "lavarse las manos, higiene para niños, rutinas, agenda visual, pictogramas, hábitos saludables, cuentos educativos, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:16 Manos sucias\n0:32 Los cinco pasos\n1:14 ¿Cuándo nos lavamos?\n1:24 ¡A moverse!\n1:36 Los pasos de Tico\n2:10 Juego: ¿qué viene después?\n2:36 Hasta el próximo cuento",
+          "portada": "Tico junto al lavabo con burbujas y las cinco tarjetas; texto «¡MANOS LIMPIAS!»."
+        }
+      ]
+    },
+    {
+      "codigo": "O11",
+      "serie": "original",
+      "numero": 11,
+      "titulo": "Las partes del cuerpo de Tico",
+      "tema": "cuerpo",
+      "estilo": "Anterior",
+      "voces": "Kokoro",
+      "estado": "video",
+      "dur_corto": "1:48",
+      "dur_youtube": "3:28",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Cabeza, ojos, nariz, boca, manos y pies 👀 Toca cada parte con Tico. Cuento tranquilo para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #partesdelcuerpo #cuerpohumano #vocabulario #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Qué parte del cuerpo te gusta más mover? 🙌",
+          "portada": "Tico con el aro rojo en la cabeza y la palabra «CABEZA»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Las partes del cuerpo de Tico 👀 Cabeza, ojos, nariz, boca, manos y pies",
+          "descripcion": "Toca cada parte del cuerpo con Tico y aprende para qué sirve. #Shorts #partesdelcuerpo #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Las partes del cuerpo de Tico 👀 Aprende las partes del cuerpo con Tico | Cabeza, ojos, nariz, boca, manos y pies | Cuentos por el mundo",
+          "descripcion": "Tico enseña su cuerpo y tú tocas el tuyo: cabeza, ojos, nariz, boca, manos y pies. Para qué sirve cada parte, una pausa para aplaudir y caminar sin movernos, y un juego para encontrar la nariz y los pies de Tico y los ojos de Rana.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "partes del cuerpo, cuerpo humano para niños, cabeza ojos nariz boca, vocabulario infantil, esquema corporal, cuentos educativos, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:23 Cabeza\n0:36 Ojos\n0:49 Nariz\n1:01 Boca\n1:13 ¡A moverse!\n1:29 Manos\n1:42 Pies\n1:55 Lo decimos juntos\n2:15 Juego: ¿dónde está?\n2:48 Te toca a ti\n3:04 Hasta el próximo cuento",
+          "portada": "Tico grande con aros de colores en la cabeza, el ojo y los pies; texto «¿DÓNDE ESTÁ?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O12",
+      "serie": "original",
+      "numero": 12,
+      "titulo": "Tico y el tiempo",
+      "tema": "el tiempo y la ropa",
+      "estilo": "Anterior",
+      "voces": "Kokoro",
+      "estado": "video",
+      "dur_corto": "1:40",
+      "dur_youtube": "3:09",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Sol, lluvia, viento y frío ☀️🌧️💨❄️ ¿Qué ropa se pone Tico? Ayúdale a elegir. Cuento tranquilo para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #eltiempo #clima #ropa #estaciones #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Qué tiempo hace hoy donde vives? ☀️🌧️",
+          "portada": "Tico con paraguas y botas bajo la lluvia."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y el tiempo ☀️ Aprende el tiempo: sol, lluvia, viento y frío",
+          "descripcion": "¿Sombrero o bufanda? ¿Paraguas o sombrero? Elige con Tico la ropa para cada tiempo. #Shorts #eltiempo #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y el tiempo ☀️ Sol, lluvia, viento y frío, y qué ropa ponerse | Cuentos por el mundo",
+          "descripcion": "Cada mañana, Tico mira por la ventana. ¿Hace sol, llueve, hace viento o hace frío? Un cuento para reconocer el tiempo y elegir la ropa adecuada: sombrero, paraguas y botas, chaqueta, gorro y bufanda. Nos movemos como el viento y jugamos a adivinar qué tiempo hace.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "el tiempo para niños, clima, sol lluvia viento frío, ropa, vestirse, vocabulario infantil, cuentos educativos, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:22 Sol\n0:38 Lluvia\n0:55 ¡A moverse!\n1:16 Viento\n1:34 Frío\n1:52 Lo decimos juntos\n2:07 Juego: ¿qué tiempo hace?\n2:32 Te toca a ti\n2:45 Hasta el próximo cuento",
+          "portada": "cuatro Ticos en fila con sombrero, paraguas, chaqueta y gorro; texto «¿QUÉ ME PONGO?»."
+        }
+      ]
+    },
+    {
+      "codigo": "O13",
+      "serie": "original",
+      "numero": 13,
+      "titulo": "Tico dice hola y adiós",
+      "tema": "saludar y presentarse",
+      "estilo": "Anterior",
+      "voces": "Kokoro",
+      "estado": "video",
+      "dur_corto": "1:51",
+      "dur_youtube": "3:09",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "¡Hola! Me llamo Tico. ¿Quieres jugar? 👋 Un cuento para practicar saludar, decir tu nombre, invitar a jugar y despedirte. Para peques (también con TDAH o autismo). Más cuentos en @cuentosxmundo #habilidadessociales #saludar #comunicacion #haceramigos #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Cómo te llamas? Escríbelo aquí 👋",
+          "portada": "Tico y Coni con la palabra «¡HOLA!»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico dice hola y adiós 👋 Saludar, presentarse y jugar",
+          "descripcion": "¡Hola! Me llamo… ¿Quieres jugar? ¡Adiós! Cuatro frases para hacer amigos. #Shorts #habilidadessociales #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico dice hola y adiós 👋 Saludar, decir tu nombre y hacer amigos | Habilidades sociales | Cuentos por el mundo",
+          "descripcion": "En el parque hay alguien nuevo: Coni, una coneja. Tico la saluda, le dice su nombre, la invita a jugar y, al final, se despide. Cuatro frases para practicar en voz alta: «¡Hola!», «Me llamo…», «¿Quieres jugar?» y «¡Adiós!». Y si alguien dice «no, gracias», también está bien.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas, pausas para responder y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.",
+          "etiquetas": "habilidades sociales, saludar, presentarse, hacer amigos, comunicación, frases para niños, cuentos educativos, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 Bienvenida\n0:26 Saludar\n0:41 Decir tu nombre\n0:59 ¿Quieres jugar?\n1:26 ¡A moverse!\n1:38 Despedirse\n1:55 Juego: ¿qué dices?\n2:20 Lo decimos juntos\n2:45 Hasta el próximo cuento",
+          "portada": "Tico saludando con la mano a Coni; texto «¡HOLA!»."
+        }
+      ]
+    },
+    {
+      "codigo": "O14",
+      "serie": "original",
+      "numero": 14,
+      "titulo": "Tico y la semillita dormida",
+      "tema": "qué necesita una planta",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:35",
+      "dur_youtube": "6:29",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "¡Shhh! Esta semillita está dormida 🌱 ¿Qué necesita para crecer? Ayuda a Tico a descubrirlo: tierra, agua y luz del sol. Cuento tranquilo, con pausas para responder, para peques (también con TDAH o autismo). Cuento completo en YouTube: Cuentos por el mundo. #plantasparaniños #semilla #naturaleza #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Qué necesita una planta? 🌱 Escríbelo con tu peque",
+          "portada": "portadas/O14 tico-y-la-semillita-dormida-portada-vertical.jpg — «¿QUÉ NECESITA?»"
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y la semillita dormida 🌱 ¿Qué necesita una planta para crecer?",
+          "descripcion": "Tierra, agua y luz del sol: Tico ayuda a una semillita a crecer. Cuento completo en el canal. #Shorts #plantasparaniños #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y la semillita dormida 🌱 ¿Qué necesita una planta para crecer? | Cuentos para niños pequeños",
+          "descripcion": "Tico encuentra una semillita dormida. ¿Qué necesita para despertar y crecer? Paso a paso descubrimos las tres cosas que necesita una planta: tierra, agua y luz del sol. Con pausas para responder, un momento para celebrar moviendo las manos y el juego «¿sí o no?».\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.\n\nCuentos nuevos de Tico cada lunes y viernes. ¡Suscríbete a Cuentos por el mundo!",
+          "etiquetas": "plantas para niños, cómo crece una planta, semilla, tierra agua y sol, naturaleza para niños, cuentos educativos, cuentos infantiles, preescolar, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 La semillita dormida\n0:20 El jardín\n1:11 Tierra\n1:50 Agua\n2:33 Luz del sol\n3:11 Poco a poco\n3:57 ¡A celebrar!\n4:22 Recordamos\n4:50 Juego: ¿sí o no?\n5:32 Te toca a ti\n5:48 Hasta el próximo cuento",
+          "comentario_fijado": "¿Tenéis alguna planta en casa? 🌱 ¿Cómo se llama?",
+          "portada": "portadas/O14 tico-y-la-semillita-dormida-portada-horizontal.jpg — «¿QUÉ NECESITA?»"
+        }
+      ]
+    },
+    {
+      "codigo": "O15",
+      "serie": "original",
+      "numero": 15,
+      "titulo": "Tico y los sonidos del jardín",
+      "tema": "pájaro, abeja y rana",
+      "estilo": "Mezcla + color",
+      "voces": "ElevenLabs",
+      "estado": "video",
+      "dur_corto": "2:19",
+      "dur_youtube": "6:23",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "¡Pío, pío! ¡Bzzz! ¡Croac! 🐦🐝🐸 Tico escucha sonidos en el jardín… ¿quién los hace? Escucha con él y descubre al pájaro, la abeja y la rana. Cuento tranquilo, con pausas para responder, para peques (también con TDAH o autismo). Cuento completo en YouTube: Cuentos por el mundo. #sonidosdeanimales #animalesparaniños #aprenderaescuchar #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Qué animal te gusta más: el pájaro, la abeja o la rana? 🐦🐝🐸",
+          "portada": "portadas/O15 tico-y-los-sonidos-del-jardin-portada-vertical.jpg — «¿QUIÉN HACE PÍO, PÍO?»"
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y los sonidos del jardín 🐦🐝🐸 ¿Quién hace pío, pío?",
+          "descripcion": "Pájaro, abeja y rana: escucha con Tico y adivina quién hace cada sonido. Cuento completo en el canal. #Shorts #sonidosdeanimales #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y los sonidos del jardín 🐦🐝🐸 ¿Quién hace pío, pío? | Cuentos para niños pequeños",
+          "descripcion": "¡Pío, pío! ¡Bzzz! ¡Croac! Tico escucha sonidos en el jardín y descubre quién los hace: el pájaro, la abeja y la rana. Un cuento para aprender a escuchar con atención, con pausas para responder, un momento para moverse como los animales y el juego «¿quién es?».\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Es un cuento educativo: no sustituye el apoyo de profesionales.\n\nCuentos nuevos de Tico cada lunes y viernes. ¡Suscríbete a Cuentos por el mundo!",
+          "etiquetas": "sonidos de animales, animales del jardín, pájaro abeja rana, aprender a escuchar, cuentos educativos, cuentos infantiles, preescolar, estimulación auditiva, autismo, tdah, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 ¿Quién hace pío, pío?\n0:18 El jardín\n0:52 Pájaro\n1:35 Abeja\n2:22 Rana\n3:09 ¡A moverse!\n3:48 Escuchamos otra vez\n4:14 Juego: ¿quién es?\n5:11 Te toca a ti\n5:26 Hasta el próximo cuento",
+          "comentario_fijado": "¿Qué animales escucháis desde vuestra ventana? 🐦",
+          "portada": "portadas/O15 tico-y-los-sonidos-del-jardin-portada-horizontal.jpg — «¿QUIÉN ES?»"
+        }
+      ]
+    },
+    {
+      "codigo": "O16",
+      "serie": "original",
+      "numero": 16,
+      "titulo": "Tico y el cambio de planes",
+      "tema": "flexibilidad y cambios de plan",
+      "escenario": "Salón de la casa de Tico, día de lluvia",
+      "estado": "voces",
+      "notas": "Capítulos estimados: corregir con los tiempos reales al generar el vídeo.",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "Tico tenía un plan… ¡y empezó a llover! 🌧️ Un cuento para aprender que los planes pueden cambiar: respirar, buscar un plan B y avisar antes de cambiar de juego. Para peques (también con TDAH o autismo). Cuento completo en YouTube: Cuentos por el mundo. #cambiosderutina #flexibilidad #transiciones #emociones #cuentosinfantiles #cuentoseducativos #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿A tu peque le cuestan los cambios de planes? 💛 ¿Qué os funciona?",
+          "portada": "el panel con la tarjeta del parque saliendo; texto «¿Y AHORA QUÉ?»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico y el cambio de planes 🌧️ Un plan puede cambiar… ¡y yo puedo respirar!",
+          "descripcion": "Llueve y no hay parque: Tico respira y busca un plan B. Cuento completo en el canal. #Shorts #cambiosderutina #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico y el cambio de planes 🌧️ Cuando un plan cambia | Flexibilidad y transiciones | Cuentos para niños pequeños",
+          "descripcion": "Tico tiene un plan: primero el parque, después comer y después un cuento. Pero… ¡empieza a llover! Con Tico aprendemos que un plan puede cambiar, que está bien sentirse triste o enfadado, y qué hacer: respirar, buscar un plan B y prepararse para cambiar de juego con un aviso.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Ideas para casa: un panel del día con dibujos, un aviso de «cinco minutos más» y una canción para recoger. Es un cuento educativo: no sustituye el apoyo de profesionales.\n\nCuentos nuevos de Tico cada lunes y viernes. ¡Suscríbete a Cuentos por el mundo!",
+          "etiquetas": "cambios de rutina, flexibilidad, transiciones, rabietas, emociones para niños, agenda visual, anticipación, autismo, tdah, cuentos educativos, cuentos infantiles, preescolar, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 ¡Algo va a cambiar!\n0:12 El plan\n0:45 El cambio\n1:20 Respirar\n1:45 Plan B\n2:30 Aviso: cinco minutos\n3:20 ¡A moverse!\n3:45 Juego: ¿qué podemos hacer si…?\n4:35 Sale el sol\n5:05 Te toca a ti\n5:20 Hasta el próximo cuento",
+          "comentario_fijado": "¿Qué hacéis en casa los días de lluvia? 🌧️",
+          "portada": "Tico mirando por la ventana con lluvia y, al lado, el panel con la tarjeta del parque tachada y la de la casita de cojines; texto «¡CAMBIO DE PLANES!»."
+        }
+      ]
+    },
+    {
+      "codigo": "O17",
+      "serie": "original",
+      "numero": 17,
+      "titulo": "Tico prueba algo nuevo",
+      "tema": "probar comidas nuevas",
+      "escenario": "Cocina de la rana junto al estanque",
+      "estado": "guion",
+      "notas": "Capítulos estimados: corregir con los tiempos reales al generar el vídeo.",
+      "publicaciones": [
+        {
+          "plataforma": "tiktok",
+          "estado": "pendiente",
+          "descripcion": "¿Esto se come? 🥦 Tico prueba algo nuevo con la escalera de los cinco pasos: mirar, oler, tocar, un besito y un mordisquito. Y si no le gusta: «No me gusta todavía, gracias». Para peques (también con TDAH o autismo). Cuento completo en YouTube: Cuentos por el mundo. #comidanueva #niñosquenocomen #verduras #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
+          "comentario_fijado": "¿Hasta qué escalón llega tu peque con las verduras? 🥦",
+          "portada": "la escalera de cinco escalones con Tico arriba; texto «PASO A PASITO»."
+        },
+        {
+          "plataforma": "shorts",
+          "estado": "pendiente",
+          "titulo": "Tico prueba algo nuevo 🥦 Paso a pasito, lo pruebo poquito",
+          "descripcion": "Mirar, oler, tocar, besito y mordisquito: la escalera de Tico para probar comidas nuevas. Cuento completo en el canal. #Shorts #comidanueva #cuentosinfantiles"
+        },
+        {
+          "plataforma": "youtube",
+          "estado": "pendiente",
+          "titulo": "Tico prueba algo nuevo 🥦 Probar comidas nuevas paso a paso | Cuentos para niños pequeños",
+          "descripcion": "Tico nunca ha probado el brócoli. ¿Y si no le gusta? Con la escalera de Tico vamos paso a pasito: mirar, oler, tocar, dar un besito y un mordisquito. Se puede parar en cualquier escalón, y si algo no gusta, se dice: «No me gusta todavía, gracias».\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Para las familias: sin obligar, con trocitos muy pequeños y muchas oportunidades. Si a tu peque le cuesta mucho comer, consulta con su pediatra. Es un cuento educativo: no sustituye el apoyo de profesionales.\n\nCuentos nuevos de Tico cada lunes y viernes. ¡Suscríbete a Cuentos por el mundo!",
+          "etiquetas": "probar alimentos nuevos, niños que no quieren comer, selectividad alimentaria, comer verduras, brócoli, hábitos saludables, autismo, tdah, cuentos educativos, cuentos infantiles, preescolar, cuentos originales, cuentos por el mundo",
+          "capitulos": "0:00 ¿Esto se come?\n0:12 En casa de la rana\n0:50 Mirar\n1:15 Oler\n1:40 Tocar\n2:00 Un besito\n2:20 Un mordisquito\n2:45 ¡A moverse!\n3:10 No me gusta todavía\n3:50 Juego: ¿qué va después?\n4:35 Recordamos\n4:55 Te toca a ti\n5:10 Hasta el próximo cuento",
+          "comentario_fijado": "¿Qué comida nueva vais a probar esta semana? 🥦",
+          "portada": "Tico de cerca mirando un brócoli enorme con los ojos muy abiertos y la escalera de cinco iconos al lado; texto «¿ESTO SE COME?»."
+        }
+      ]
+    },
+    {
+      "codigo": "P1",
+      "serie": "popular",
+      "numero": 1,
+      "titulo": "Caperucita Roja",
+      "origen": "Francia/Alemania",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P2",
+      "serie": "popular",
+      "numero": 2,
+      "titulo": "Cenicienta",
+      "origen": "Francia/Alemania",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P3",
+      "serie": "popular",
+      "numero": 3,
+      "titulo": "Hansel y Gretel",
+      "origen": "Alemania",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P4",
+      "serie": "popular",
+      "numero": 4,
+      "titulo": "Los tres cerditos",
+      "origen": "Inglaterra",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P5",
+      "serie": "popular",
+      "numero": 5,
+      "titulo": "Blancanieves",
+      "origen": "Alemania",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P6",
+      "serie": "popular",
+      "numero": 6,
+      "titulo": "La Bella Durmiente",
+      "origen": "Francia/Alemania",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P7",
+      "serie": "popular",
+      "numero": 7,
+      "titulo": "El gato con botas",
+      "origen": "Francia/Italia",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P8",
+      "serie": "popular",
+      "numero": 8,
+      "titulo": "Pulgarcito",
+      "origen": "Francia",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P9",
+      "serie": "popular",
+      "numero": 9,
+      "titulo": "El patito feo",
+      "origen": "Dinamarca, Andersen",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P10",
+      "serie": "popular",
+      "numero": 10,
+      "titulo": "La sirenita",
+      "origen": "Dinamarca, Andersen",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P11",
+      "serie": "popular",
+      "numero": 11,
+      "titulo": "El flautista de Hamelín",
+      "origen": "Alemania",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P12",
+      "serie": "popular",
+      "numero": 12,
+      "titulo": "Pinocho",
+      "origen": "Italia, Collodi",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P13",
+      "serie": "popular",
+      "numero": 13,
+      "titulo": "Aladino y la lámpara maravillosa",
+      "origen": "Oriente Medio, Las mil y una noches",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P14",
+      "serie": "popular",
+      "numero": 14,
+      "titulo": "Alí Babá y los cuarenta ladrones",
+      "origen": "Oriente Medio, Las mil y una noches",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P15",
+      "serie": "popular",
+      "numero": 15,
+      "titulo": "Momotarō, el niño melocotón",
+      "origen": "Japón",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P16",
+      "serie": "popular",
+      "numero": 16,
+      "titulo": "El Rey Mono",
+      "origen": "China",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P17",
+      "serie": "popular",
+      "numero": 17,
+      "titulo": "Vasilisa y Baba Yagá",
+      "origen": "Rusia",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P18",
+      "serie": "popular",
+      "numero": 18,
+      "titulo": "Anansi, el hombre araña",
+      "origen": "Ghana/África occidental",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P19",
+      "serie": "popular",
+      "numero": 19,
+      "titulo": "Los ciegos y el elefante",
+      "origen": "India, tradición del Panchatantra",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P20",
+      "serie": "popular",
+      "numero": 20,
+      "titulo": "El conejo en la luna",
+      "origen": "México, leyenda mesoamericana",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P21",
+      "serie": "popular",
+      "numero": 21,
+      "titulo": "Ricitos de Oro y los tres osos",
+      "origen": "Inglaterra",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P22",
+      "serie": "popular",
+      "numero": 22,
+      "titulo": "Jack y las habichuelas mágicas",
+      "origen": "Inglaterra",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P23",
+      "serie": "popular",
+      "numero": 23,
+      "titulo": "Rapunzel",
+      "origen": "Alemania, Grimm",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P24",
+      "serie": "popular",
+      "numero": 24,
+      "titulo": "La Bella y la Bestia",
+      "origen": "Francia",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P25",
+      "serie": "popular",
+      "numero": 25,
+      "titulo": "La reina de las nieves",
+      "origen": "Dinamarca, Andersen",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P26",
+      "serie": "popular",
+      "numero": 26,
+      "titulo": "Los músicos de Bremen",
+      "origen": "Alemania, Grimm",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P27",
+      "serie": "popular",
+      "numero": 27,
+      "titulo": "La ratita presumida",
+      "origen": "España, tradición oral",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P28",
+      "serie": "popular",
+      "numero": 28,
+      "titulo": "Los tres machos cabríos",
+      "origen": "Noruega, Asbjørnsen y Moe",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P29",
+      "serie": "popular",
+      "numero": 29,
+      "titulo": "La tejedora y el pastor",
+      "origen": "China, leyenda del Qixi",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P30",
+      "serie": "popular",
+      "numero": 30,
+      "titulo": "Tío Conejo y Tío Coyote",
+      "origen": "Nicaragua / Centroamérica, tradición oral",
+      "estado": "video",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P31",
+      "serie": "popular",
+      "numero": 31,
+      "titulo": "La mariposa y la luciérnaga",
+      "origen": "Nicaragua, tradición oral",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P32",
+      "serie": "popular",
+      "numero": 32,
+      "titulo": "Los motivos del lobo",
+      "origen": "Nicaragua, Rubén Darío: San Francisco y el lobo de Gubbio",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P33",
+      "serie": "popular",
+      "numero": 33,
+      "titulo": "El Cipitío",
+      "origen": "El Salvador, leyenda",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P34",
+      "serie": "popular",
+      "numero": 34,
+      "titulo": "El Cadejo blanco",
+      "origen": "Guatemala / Centroamérica, leyenda",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P35",
+      "serie": "popular",
+      "numero": 35,
+      "titulo": "La leyenda del quetzal",
+      "origen": "Guatemala",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P36",
+      "serie": "popular",
+      "numero": 36,
+      "titulo": "La sopa de piedra",
+      "origen": "Portugal/Francia, tradición oral",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P37",
+      "serie": "popular",
+      "numero": 37,
+      "titulo": "El pescador y su mujer",
+      "origen": "Alemania, Grimm",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P38",
+      "serie": "popular",
+      "numero": 38,
+      "titulo": "Urashima Tarō",
+      "origen": "Japón",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P39",
+      "serie": "popular",
+      "numero": 39,
+      "titulo": "El tigre y el caqui seco",
+      "origen": "Corea",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P40",
+      "serie": "popular",
+      "numero": 40,
+      "titulo": "La leyenda de la piña",
+      "origen": "Filipinas",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P41",
+      "serie": "popular",
+      "numero": 41,
+      "titulo": "Bánh chưng y bánh dày",
+      "origen": "Vietnam",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P42",
+      "serie": "popular",
+      "numero": 42,
+      "titulo": "Fionn mac Cumhaill y la Calzada del Gigante",
+      "origen": "Irlanda",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P43",
+      "serie": "popular",
+      "numero": 43,
+      "titulo": "Por qué el sol y la luna viven en el cielo",
+      "origen": "Nigeria",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P44",
+      "serie": "popular",
+      "numero": 44,
+      "titulo": "La victoria regia",
+      "origen": "Brasil, tradición guaraní",
+      "estado": "idea",
+      "publicaciones": []
+    },
+    {
+      "codigo": "P45",
+      "serie": "popular",
+      "numero": 45,
+      "titulo": "Nasreddin Hodja",
+      "origen": "Turquía",
+      "estado": "idea",
+      "publicaciones": []
+    }
+  ],
+  "nota": "Datos iniciales sacados de panel-de-control.md y listado-cuentos.md (19-12-2026)."
+}
