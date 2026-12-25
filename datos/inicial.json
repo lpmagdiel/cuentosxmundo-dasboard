@@ -558,15 +558,15 @@
       "titulo": "Tico y el cambio de planes",
       "tema": "flexibilidad y cambios de plan",
       "escenario": "Salón de la casa de Tico, día de lluvia",
-      "estado": "voces",
-      "notas": "Capítulos estimados: corregir con los tiempos reales al generar el vídeo.",
+      "estado": "video",
+      "notas": "Voces sintéticas (Kokoro), sin ElevenLabs. Anuncia O17.",
       "publicaciones": [
         {
           "plataforma": "tiktok",
           "estado": "pendiente",
           "descripcion": "Tico tenía un plan… ¡y empezó a llover! 🌧️ Un cuento para aprender que los planes pueden cambiar: respirar, buscar un plan B y avisar antes de cambiar de juego. Para peques (también con TDAH o autismo). Cuento completo en YouTube: Cuentos por el mundo. #cambiosderutina #flexibilidad #transiciones #emociones #cuentosinfantiles #cuentoseducativos #autismo #tdah #cuentosporelmundo",
           "comentario_fijado": "¿A tu peque le cuestan los cambios de planes? 💛 ¿Qué os funciona?",
-          "portada": "el panel con la tarjeta del parque saliendo; texto «¿Y AHORA QUÉ?»."
+          "portada": "portadas/O16 tico-y-el-cambio-de-planes-portada-vertical.jpg"
         },
         {
           "plataforma": "shorts",
@@ -577,14 +577,21 @@
         {
           "plataforma": "youtube",
           "estado": "pendiente",
-          "titulo": "Tico y el cambio de planes 🌧️ Cuando un plan cambia | Flexibilidad y transiciones | Cuentos para niños pequeños",
+          "titulo": "Tico y el cambio de planes 🌧️ Cuando un plan cambia | Cuentos para niños pequeños",
           "descripcion": "Tico tiene un plan: primero el parque, después comer y después un cuento. Pero… ¡empieza a llover! Con Tico aprendemos que un plan puede cambiar, que está bien sentirse triste o enfadado, y qué hacer: respirar, buscar un plan B y prepararse para cambiar de juego con un aviso.\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Ideas para casa: un panel del día con dibujos, un aviso de «cinco minutos más» y una canción para recoger. Es un cuento educativo: no sustituye el apoyo de profesionales.\n\nCuentos nuevos de Tico cada lunes y viernes. ¡Suscríbete a Cuentos por el mundo!",
           "etiquetas": "cambios de rutina, flexibilidad, transiciones, rabietas, emociones para niños, agenda visual, anticipación, autismo, tdah, cuentos educativos, cuentos infantiles, preescolar, cuentos originales, cuentos por el mundo",
-          "capitulos": "0:00 ¡Algo va a cambiar!\n0:12 El plan\n0:45 El cambio\n1:20 Respirar\n1:45 Plan B\n2:30 Aviso: cinco minutos\n3:20 ¡A moverse!\n3:45 Juego: ¿qué podemos hacer si…?\n4:35 Sale el sol\n5:05 Te toca a ti\n5:20 Hasta el próximo cuento",
-          "comentario_fijado": "¿Qué hacéis en casa los días de lluvia? 🌧️",
-          "portada": "Tico mirando por la ventana con lluvia y, al lado, el panel con la tarjeta del parque tachada y la de la casita de cojines; texto «¡CAMBIO DE PLANES!»."
+          "capitulos": "0:00 ¡Algo va a cambiar!\n0:10 El plan\n0:33 El cambio\n1:00 Respirar\n1:23 Plan B\n1:55 Aviso: cinco minutos\n2:32 ¡A moverse!\n3:00 Juego: ¿qué podemos hacer si…?\n3:39 Sale el sol\n3:57 Te toca a ti\n4:11 Hasta el próximo cuento",
+          "portada": "portadas/O16 tico-y-el-cambio-de-planes-portada-horizontal.jpg"
         }
-      ]
+      ],
+      "estilo": "Mezcla + color",
+      "voces": "Kokoro",
+      "dur_corto": "2:24",
+      "dur_youtube": "4:42",
+      "archivo_corto": "cortos/16 tico-y-el-cambio-de-planes-tiktok.mp4",
+      "archivo_youtube": "youtube/16 tico-y-el-cambio-de-planes-youtube.mp4",
+      "portada_vertical": "portadas/O16 tico-y-el-cambio-de-planes-portada-vertical.jpg",
+      "portada_horizontal": "portadas/O16 tico-y-el-cambio-de-planes-portada-horizontal.jpg"
     },
     {
       "codigo": "O17",
@@ -593,15 +600,15 @@
       "titulo": "Tico prueba algo nuevo",
       "tema": "probar comidas nuevas",
       "escenario": "Cocina de la rana junto al estanque",
-      "estado": "guion",
-      "notas": "Capítulos estimados: corregir con los tiempos reales al generar el vídeo.",
+      "estado": "video",
+      "notas": "Voces sintéticas (Kokoro), sin ElevenLabs. Anuncia O18 (añadido el 25-12-2026).",
       "publicaciones": [
         {
           "plataforma": "tiktok",
           "estado": "pendiente",
           "descripcion": "¿Esto se come? 🥦 Tico prueba algo nuevo con la escalera de los cinco pasos: mirar, oler, tocar, un besito y un mordisquito. Y si no le gusta: «No me gusta todavía, gracias». Para peques (también con TDAH o autismo). Cuento completo en YouTube: Cuentos por el mundo. #comidanueva #niñosquenocomen #verduras #cuentosinfantiles #cuentoseducativos #preescolar #autismo #tdah #cuentosporelmundo",
           "comentario_fijado": "¿Hasta qué escalón llega tu peque con las verduras? 🥦",
-          "portada": "la escalera de cinco escalones con Tico arriba; texto «PASO A PASITO»."
+          "portada": "portadas/O17 tico-prueba-algo-nuevo-portada-vertical.jpg"
         },
         {
           "plataforma": "shorts",
@@ -615,11 +622,18 @@
           "titulo": "Tico prueba algo nuevo 🥦 Probar comidas nuevas paso a paso | Cuentos para niños pequeños",
           "descripcion": "Tico nunca ha probado el brócoli. ¿Y si no le gusta? Con la escalera de Tico vamos paso a pasito: mirar, oler, tocar, dar un besito y un mordisquito. Se puede parar en cualquier escalón, y si algo no gusta, se dice: «No me gusta todavía, gracias».\n\nPensado para peques de 2 a 6 años, también con TDAH o autismo: ritmo tranquilo, estructura que se repite, frases cortas y sin sonidos fuertes ni destellos. Para las familias: sin obligar, con trocitos muy pequeños y muchas oportunidades. Si a tu peque le cuesta mucho comer, consulta con su pediatra. Es un cuento educativo: no sustituye el apoyo de profesionales.\n\nCuentos nuevos de Tico cada lunes y viernes. ¡Suscríbete a Cuentos por el mundo!",
           "etiquetas": "probar alimentos nuevos, niños que no quieren comer, selectividad alimentaria, comer verduras, brócoli, hábitos saludables, autismo, tdah, cuentos educativos, cuentos infantiles, preescolar, cuentos originales, cuentos por el mundo",
-          "capitulos": "0:00 ¿Esto se come?\n0:12 En casa de la rana\n0:50 Mirar\n1:15 Oler\n1:40 Tocar\n2:00 Un besito\n2:20 Un mordisquito\n2:45 ¡A moverse!\n3:10 No me gusta todavía\n3:50 Juego: ¿qué va después?\n4:35 Recordamos\n4:55 Te toca a ti\n5:10 Hasta el próximo cuento",
-          "comentario_fijado": "¿Qué comida nueva vais a probar esta semana? 🥦",
-          "portada": "Tico de cerca mirando un brócoli enorme con los ojos muy abiertos y la escalera de cinco iconos al lado; texto «¿ESTO SE COME?»."
+          "capitulos": "0:00 ¿Esto se come?\n0:12 En casa de la rana\n0:39 Mirar\n0:57 Oler\n1:14 Tocar\n1:27 Un besito\n1:43 Un mordisquito\n1:59 ¡A moverse!\n2:22 No me gusta todavía\n2:56 Juego: ¿qué va después?\n3:26 Recordamos\n3:36 Te toca a ti\n3:48 Hasta el próximo cuento",
+          "portada": "portadas/O17 tico-prueba-algo-nuevo-portada-horizontal.jpg"
         }
-      ]
+      ],
+      "estilo": "Mezcla + color",
+      "voces": "Kokoro",
+      "dur_corto": "2:18",
+      "dur_youtube": "4:21",
+      "archivo_corto": "cortos/17 tico-prueba-algo-nuevo-tiktok.mp4",
+      "archivo_youtube": "youtube/17 tico-prueba-algo-nuevo-youtube.mp4",
+      "portada_vertical": "portadas/O17 tico-prueba-algo-nuevo-portada-vertical.jpg",
+      "portada_horizontal": "portadas/O17 tico-prueba-algo-nuevo-portada-horizontal.jpg"
     },
     {
       "codigo": "O18",
