@@ -657,7 +657,11 @@
         }
       ],
       "dur_corto": "2:04",
-      "dur_youtube": "4:20"
+      "dur_youtube": "4:20",
+      "archivo_corto": "cortos/18 tico-se-viste-solo-tiktok.mp4",
+      "archivo_youtube": "youtube/18 tico-se-viste-solo-youtube.mp4",
+      "portada_vertical": "portadas/O18 tico-se-viste-solo-portada-vertical.jpg",
+      "portada_horizontal": "portadas/O18 tico-se-viste-solo-portada-horizontal.jpg"
     },
     {
       "codigo": "O19",
@@ -695,7 +699,11 @@
         }
       ],
       "dur_corto": "1:58",
-      "dur_youtube": "4:14"
+      "dur_youtube": "4:14",
+      "archivo_corto": "cortos/19 tico-y-el-castillo-de-arena-tiktok.mp4",
+      "archivo_youtube": "youtube/19 tico-y-el-castillo-de-arena-youtube.mp4",
+      "portada_vertical": "portadas/O19 tico-y-el-castillo-de-arena-portada-vertical.jpg",
+      "portada_horizontal": "portadas/O19 tico-y-el-castillo-de-arena-portada-horizontal.jpg"
     },
     {
       "codigo": "O20",
@@ -733,7 +741,11 @@
         }
       ],
       "dur_corto": "1:47",
-      "dur_youtube": "4:02"
+      "dur_youtube": "4:02",
+      "archivo_corto": "cortos/20 tico-va-al-bano-tiktok.mp4",
+      "archivo_youtube": "youtube/20 tico-va-al-bano-youtube.mp4",
+      "portada_vertical": "portadas/O20 tico-va-al-bano-portada-vertical.jpg",
+      "portada_horizontal": "portadas/O20 tico-va-al-bano-portada-horizontal.jpg"
     },
     {
       "codigo": "O21",
@@ -771,7 +783,11 @@
         }
       ],
       "dur_corto": "1:56",
-      "dur_youtube": "4:11"
+      "dur_youtube": "4:11",
+      "archivo_corto": "cortos/21 tico-cruza-la-calle-tiktok.mp4",
+      "archivo_youtube": "youtube/21 tico-cruza-la-calle-youtube.mp4",
+      "portada_vertical": "portadas/O21 tico-cruza-la-calle-portada-vertical.jpg",
+      "portada_horizontal": "portadas/O21 tico-cruza-la-calle-portada-horizontal.jpg"
     },
     {
       "codigo": "O22",
@@ -809,7 +825,11 @@
         }
       ],
       "dur_corto": "1:56",
-      "dur_youtube": "4:13"
+      "dur_youtube": "4:13",
+      "archivo_corto": "cortos/22 tico-mi-cuerpo-es-mio-tiktok.mp4",
+      "archivo_youtube": "youtube/22 tico-mi-cuerpo-es-mio-youtube.mp4",
+      "portada_vertical": "portadas/O22 tico-mi-cuerpo-es-mio-portada-vertical.jpg",
+      "portada_horizontal": "portadas/O22 tico-mi-cuerpo-es-mio-portada-horizontal.jpg"
     },
     {
       "codigo": "P1",
