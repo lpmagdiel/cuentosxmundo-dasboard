@@ -27,6 +27,7 @@ const mes = s => new Date(s + 'T12:00').toLocaleDateString('es-ES', { month: 'sh
 const hoyISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const sum = (a, k) => a.reduce((t, x) => t + (x[k] || 0), 0);
 const ultimo = k => [...est.canal].reverse().find(r => r[k] != null) || null;
+const baseCanal = () => Proyeccion.base(est.canal, est.publicadas.length ? est.publicadas[0].fecha : null);
 const vacio = t => `<p class="empty">${t}</p>`;
 
 /* ---------------- piezas de gráfico ---------------- */
@@ -142,7 +143,7 @@ const leyenda = xs => `<div class="leyenda">${xs.map(x => `<span><i style="backg
 /* ---------------- secciones ---------------- */
 function pintaKpis() {
   const v = ultimo('vistas'); const h = ultimo('horas_largos'); const s = ultimo('suscriptores');
-  const b = Proyeccion.base(est.canal); const { metas } = est;
+  const b = baseCanal(); const { metas } = est;
   const vs = [...est.canal].reverse().find(r => r.vistas && r.suscriptores != null);
   const med = r => (r ? `a ${larga(r.fecha)}` : 'Añade una medición del canal abajo');
   const barra = (val, max) => `<div class="medidor" role="img" aria-label="${dec((100 * val) / max)} % de la meta"><i style="width:${Math.min(100, (100 * val) / max)}%"></i></div>`;
@@ -164,7 +165,7 @@ function pintaEvolucion() {
   if (dias.length) {
     columnas(el, 'Vistas por día en YouTube', dias.map(r => ({ etiqueta: corta(r.fecha), valores: { v: r.vistas_dia },
       aria: `${larga(r.fecha)}: ${fmtN(r.vistas_dia)} vistas`, tip: `<small>${larga(r.fecha)}</small>${filaTip(fmtN(r.vistas_dia), 'vistas')}` })), [{ k: 'v', color: ACENTO }]);
-  } else el.innerHTML = vacio('Aún no hay vistas diarias. Añádelas abajo o importa un JSON con «canal».');
+  } else el.innerHTML = vacio('Aún no hay vistas diarias. Vienen en el ZIP de YouTube Studio (archivo «Totales»).');
 
   const k = $('#est-evol').value; let ac = null; const pts = [];
   for (const r of est.canal) {
@@ -255,10 +256,10 @@ function pintaDispersion() {
 }
 
 function pintaProyeccion() {
-  const b = Proyeccion.base(est.canal); const { metas } = est; const g = Number($('#est-crec').value) / 100;
+  const b = baseCanal(); const { metas } = est; const g = Number($('#est-crec').value) / 100;
   $('#est-crec-val').textContent = `+${Math.round(g * 100)} % al mes`;
   const cont = $('#g-proy');
-  if (!b || b.subsPorHora == null) { cont.innerHTML = vacio('Para calcular proyecciones añade abajo una medición del canal con horas de vídeos largos y suscriptores.'); return; }
+  if (!b || b.subsPorHora == null) { cont.innerHTML = vacio('Para calcular proyecciones hacen falta horas de vídeos largos y suscriptores, con 5 días o más de historia del canal.'); return; }
   const o = { metaHoras: metas.horas, metaSubs: metas.suscriptores };
   const tuyo = Proyeccion.proyectar(b, g, o); const cero = Proyeccion.proyectar(b, 0, o);
   const fin = tuyo.fechaMonetizar ? Proyeccion.toDay(tuyo.fechaMonetizar) - b.fin + 60 : 1095;
@@ -288,6 +289,7 @@ function pintaCanal() {
 
 function pintaEstadisticas() {
   if (!est || !$('#view-estadisticas').classList.contains('active')) return;
+  $('#btn-dic').hidden = est.canal.length > 0;
   tip(); pintaKpis(); pintaEvolucion(); pintaFormatos(); pintaPublicadas(); pintaTop(); pintaDispersion(); pintaProyeccion(); pintaCanal();
 }
 
@@ -308,6 +310,11 @@ function preparaEstadisticas() {
   let h; let ancho = innerWidth;
   addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(h); h = setTimeout(pintaEstadisticas, 150); });
   $('#detalle').addEventListener('close', () => { if (vista.classList.contains('active')) loadEstadisticas(); });
+  $('#btn-yt').addEventListener('click', () => $('#yt-file').click());
+  $('#yt-file').addEventListener('change', importaYoutube);
+  $('#btn-dic').addEventListener('click', async () => {
+    try { await api('/cargar-diciembre', { method: 'POST' }); await loadEstadisticas(); toast('Datos de diciembre cargados'); } catch (e) { toast(e.message, true); }
+  });
   $('#f-canal').addEventListener('submit', async e => {
     e.preventDefault();
     const body = {};
@@ -323,6 +330,26 @@ function preparaEstadisticas() {
     if (!f || !confirm(`¿Borrar los datos del canal del ${larga(f)}?`)) return;
     try { await api('/canal/' + f, { method: 'DELETE' }); await loadEstadisticas(); toast('Medición borrada'); } catch (err) { toast(err.message, true); }
   });
+}
+
+async function importaYoutube(e) {
+  const files = [...e.target.files]; const res = $('#yt-res'); const b = $('#btn-yt');
+  if (!files.length) return;
+  b.disabled = true; res.textContent = 'Importando…';
+  try {
+    const archivos = await Promise.all(files.map(f => new Promise((ok, mal) => {
+      const r = new FileReader();
+      r.onload = () => ok({ nombre: f.name, fecha: new Date(f.lastModified).toISOString().slice(0, 10), base64: r.result.split(',')[1] || '' });
+      r.onerror = () => mal(new Error('No se pudo leer ' + f.name)); r.readAsDataURL(f);
+    })));
+    const r = await api('/importar-youtube', { method: 'POST', body: { archivos } });
+    await loadEstadisticas();
+    res.innerHTML = `Datos hasta el ${larga(r.fecha)}: ${[r.videos ? `${r.emparejados} de ${r.videos} vídeos` : '', r.dias ? `vistas de ${r.dias} días` : ''].filter(Boolean).join(' y ')}.`
+      + (r.sinCuento.length ? `<details><summary>${r.sinCuento.length} vídeos no corresponden a ningún cuento del panel (sí cuentan en los totales)</summary>${r.sinCuento.map(esc).join('<br>')}</details>` : '')
+      + (r.errores.length ? `<br>Avisos: ${r.errores.map(esc).join('; ')}` : '');
+    toast('Estadísticas importadas');
+  } catch (err) { res.textContent = err.message; toast('No se pudo importar', true); }
+  b.disabled = false; e.target.value = '';
 }
 
 async function loadEstadisticas() {

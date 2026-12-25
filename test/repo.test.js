@@ -99,4 +99,47 @@ test('proyección: ritmo, metas y ventana de 365 días', () => {
   assert.ok(Math.abs(plano.puntos[1000].horas - 365 * 7.725) < 1e-6);
   assert.strictEqual(P.proyectar(b, 0.2).fechaMonetizar.slice(0, 7), '2027-11');
   assert.strictEqual(P.base([{ fecha: '2026-12-11', suscriptores: 19 }]), null);
+  const una = [{ fecha: '2026-12-11', horas_largos: 85, suscriptores: 19 }];
+  assert.strictEqual(P.base(una), null); // una sola medición sin historia no permite calcular el ritmo
+  assert.strictEqual(P.base(una, '2026-11-25').ritmo, 5);
+});
+
+test('importa la exportación de YouTube Studio (CSV y ZIP)', () => {
+  const zlib = require('zlib');
+  const { importarYoutube, num, fecha } = require('../src/youtube');
+  assert.deepStrictEqual([num('100,691'), num('1.234,5'), num('1,234.5'), num('')], [100.691, 1234.5, 1234.5, null]);
+  assert.deepStrictEqual([fecha('Nov 28, 2026'), fecha('28 nov 2026'), fecha('2026-12-01')], ['2026-11-28', '2026-11-28', '2026-12-01']);
+  const r = fresh();
+  r.importar(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'datos', 'inicial.json'), 'utf8')));
+  const tabla = `Contenido,Título del vídeo,Hora de publicación del vídeo,Duración,Visualizaciones,Tiempo de visualización (horas),Suscriptores,Impresiones de la miniatura,Porcentaje de clics de las miniaturas (%)
+Total,,,,2150,"25,5",7,30000,"1,65"
+a1,Los tres cerditos 🐷 Cuento clásico completo #shorts,"Nov 28, 2026",115,1299,7.241,4,9751,4.69
+a2,"Tico y la merienda, Aprende a contar y sumar hasta 5 con un cuento | Para niños","Dec 1, 2026",273,237,2.3118,0,11063,1.76
+a3,Tico y la merienda 🍎 Aprende a contar,"Dec 4, 2026",295,27,1.3984,,72,5.56
+a4,"Grande y pequeño, arriba y abajo ⬆️ Aprende con Tico","Dec 10, 2026",119,1,0.0004,,34,0
+a5,Vídeo de otra cosa,"Dec 10, 2026",400,10,1,,34,0
+`;
+  const dias = 'Fecha,Visualizaciones\n2026-12-09,0\n2026-12-10,787\n2026-12-11,895\n';
+  // ZIP mínimo con los dos CSV
+  const partes = []; const central = []; let off = 0;
+  for (const [n, t] of [['Datos de la tabla.csv', tabla], ['Totales.csv', dias]]) {
+    const nom = Buffer.from(n); const z = zlib.deflateRawSync(Buffer.from(t));
+    const l = Buffer.alloc(30); l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(8, 8); l.writeUInt32LE(z.length, 18); l.writeUInt16LE(nom.length, 26);
+    const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(8, 10); c.writeUInt32LE(z.length, 20); c.writeUInt16LE(nom.length, 28); c.writeUInt32LE(off, 42);
+    partes.push(l, nom, z); central.push(c, nom); off += 30 + nom.length + z.length;
+  }
+  const cen = Buffer.concat(central); const fin = Buffer.alloc(22); fin.writeUInt32LE(0x06054b50, 0); fin.writeUInt16LE(2, 10); fin.writeUInt32LE(off, 16);
+  const res = importarYoutube(r, [{ nombre: 'Contenido.zip', datos: Buffer.concat([...partes, cen, fin]) }]);
+  assert.strictEqual(res.fecha, '2026-12-11');
+  assert.deepStrictEqual(res.sinCuento, ['Vídeo de otra cosa']);
+  assert.strictEqual(res.dias, 2);
+  const e = r.estadisticas();
+  const o2 = e.videos.find(v => v.codigo === 'O2');
+  assert.strictEqual(o2.plataforma, 'youtube'); assert.strictEqual(o2.vistas, 264); assert.strictEqual(o2.fecha_publicada, '2026-12-01');
+  assert.ok(e.videos.some(v => v.codigo === 'P4' && v.plataforma === 'shorts'));
+  assert.ok(e.videos.some(v => v.codigo === 'O7' && v.plataforma === 'shorts'));
+  const c = e.canal[e.canal.length - 1];
+  assert.deepStrictEqual([c.vistas, c.vistas_dia, c.horas, c.horas_largos, c.suscriptores], [2150, 895, 25.5, 4.7, 7]);
+  assert.throws(() => importarYoutube(r, [{ nombre: 'x 2026-12-20.csv', datos: Buffer.from(tabla.replace('2150', '900')) }]), /Desde el principio/);
+  assert.throws(() => importarYoutube(r, [{ nombre: 'x.csv', datos: Buffer.from('hola,que\n1,2\n') }]), /No encuentro/);
 });

@@ -8,21 +8,25 @@
   const toDay = s => Math.round(Date.parse(s + 'T00:00:00Z') / DIA);
   const toISO = d => new Date(d * DIA).toISOString().slice(0, 10);
 
-  // Punto de partida a partir de las mediciones del canal. null si faltan horas.
-  function base(canal) {
+  // Punto de partida a partir de las mediciones del canal. null si faltan horas o hay menos de 5 días de historia.
+  // estreno: fecha del primer vídeo publicado, por si el canal empezó antes de la primera medición.
+  function base(canal, estreno = null) {
     const med = canal.filter(r => r.horas_largos != null);
     if (!med.length) return null;
     const ult = med[med.length - 1];
-    const ant = med[med.length - 2];
     const primer = canal.find(r => (r.vistas_dia || 0) > 0 || (r.vistas || 0) > 0 || (r.horas_largos || 0) > 0) || ult;
-    const inicio = toDay(primer.fecha);
+    const desde = estreno && estreno < primer.fecha ? estreno : primer.fecha;
+    const inicio = toDay(desde);
     const fin = toDay(ult.fecha);
+    // Dos mediciones muy seguidas dan un ritmo engañoso: se compara con la última de hace 5 días o más.
+    const ant = med.filter(r => fin - toDay(r.fecha) >= 5).pop();
+    if (!ant && fin - inicio < 5) return null;
     const conSubs = canal.filter(r => r.suscriptores != null);
     const subs = conSubs.length ? conSubs[conSubs.length - 1].suscriptores : null;
     const ambos = med.filter(r => r.suscriptores != null && r.horas_largos > 0).pop(); // misma fecha para las dos cifras
     const ritmo = ant ? (ult.horas_largos - ant.horas_largos) / (fin - toDay(ant.fecha)) : ult.horas_largos / (fin - inicio + 1);
     return {
-      fecha: ult.fecha, desde: ant ? ant.fecha : primer.fecha, horas: ult.horas_largos, suscriptores: subs,
+      fecha: ult.fecha, desde: ant ? ant.fecha : desde, horas: ult.horas_largos, suscriptores: subs,
       ritmo: Math.max(0, ritmo), subsPorHora: ambos ? ambos.suscriptores / ambos.horas_largos : null, inicio, fin,
       mediciones: med.length,
     };

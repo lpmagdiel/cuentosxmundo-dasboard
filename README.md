@@ -21,7 +21,7 @@ Abre **http://localhost:4321**. Para usar otro puerto: `PORT=5000 npm start`. Pa
 ## Qué hay en el panel
 
 - **Resumen:** totales, vídeos listos sin publicar, próximas publicaciones, últimas publicadas, más vistos y notas (saldo de ElevenLabs…).
-- **Estadísticas:** indicadores del canal, vistas por día, evolución, los 10 mejores vídeos, impresiones frente a retención, comparación por formato, publicaciones por semana y **proyección hacia la monetización** (horas y suscriptores según el crecimiento mensual que elijas). Abajo se anotan las mediciones del canal.
+- **Estadísticas:** indicadores del canal, vistas por día, evolución, los 10 mejores vídeos, impresiones frente a retención, comparación por formato, publicaciones por semana y **proyección hacia la monetización** (horas y suscriptores según el crecimiento mensual que elijas). El botón **Importar estadísticas de YouTube** lee el ZIP o los CSV de YouTube Studio (Estadísticas → Modo avanzado → Contenido → periodo «Desde el principio» → descargar .csv) y empareja cada vídeo con su cuento por el enlace o el título. Abajo se pueden anotar mediciones a mano.
 - **Cuentos:** tabla con todos los cuentos (O = Aprende con Tico, P = populares), filtros por serie, estado y texto. Cada fila muestra si está publicado en TikTok, Shorts y YouTube (✓ publicado, ⏱ programado).
 - **Ficha de cada cuento:** datos del cuento y una pestaña por plataforma con sus textos (con botones «Copiar» y contador de caracteres), estado, fechas, enlace y métricas (vistas, me gusta, comentarios, compartidos, suscriptores ganados, retención).
 - **Calendario:** todas las publicaciones con fecha, por meses. Lo programado con la fecha ya pasada sale marcado en rojo claro.
@@ -103,7 +103,7 @@ Lee las tablas de cuentos originales y populares y los textos de publicación (�
 
 ## Cómo se calculan las proyecciones
 
-Parten de la última medición del canal con `horas_largos`. El ritmo diario sale de las dos últimas mediciones; ese ritmo crece cada mes el porcentaje elegido. Las horas que cuentan son las de los últimos 365 días y los suscriptores crecen en proporción a las horas vistas. Son escenarios, no predicciones. Las metas (8.000 horas y 1.000 suscriptores) se cambian en Ajustes con las claves `meta_horas` y `meta_suscriptores`. El cálculo está en `public/proyeccion.js`.
+Parten de la última medición del canal con `horas_largos`. El ritmo diario sale de comparar la última medición con la anterior de hace 5 días o más; ese ritmo crece cada mes el porcentaje elegido. Las horas que cuentan son las de los últimos 365 días y los suscriptores crecen en proporción a las horas vistas. Son escenarios, no predicciones. Las metas (8.000 horas y 1.000 suscriptores) se cambian en Ajustes con las claves `meta_horas` y `meta_suscriptores`. El cálculo está en `public/proyeccion.js`.
 
 En P4, P9, P26 y P29 el guion no tenía texto de TikTok, y en P14, P20 y P25 no tenía título ni descripción de YouTube: se han propuesto a partir de la otra plataforma y lo indica la nota de cada cuento. Los títulos de YouTube de más de 100 caracteres se han acortado quitando el segmento del medio.
 
@@ -122,6 +122,7 @@ Todo lo que hace el panel se puede hacer por HTTP (JSON):
 | POST | `/api/publicaciones/:id/metricas` | Añade o sustituye la medición de una fecha |
 | DELETE | `/api/metricas/:id` | Borra una medición |
 | GET | `/api/estadisticas` | Datos de la pestaña Estadísticas |
+| POST | `/api/importar-youtube` | Importa la exportación de YouTube Studio (archivos en base64) |
 | POST | `/api/canal` | Añade o actualiza los datos del canal de una fecha |
 | DELETE | `/api/canal/:fecha` | Borra los datos del canal de una fecha |
 | GET | `/api/calendario` | Publicaciones con fecha |
