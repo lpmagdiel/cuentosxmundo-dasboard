@@ -44,9 +44,11 @@
     <!-- ESTADÍSTICAS -->
     <section id="view-estadisticas" class="view">
       <div class="panel importar-yt">
-        <div><b>Actualiza los datos</b><p class="sub">Sube el ZIP o los CSV de YouTube Studio: Estadísticas → Modo avanzado → Contenido → periodo «Desde el principio» → flecha de descarga → .csv</p></div>
+        <div><b>Actualiza los datos</b><p class="sub">Sube el ZIP o los CSV de YouTube Studio: Estadísticas → Modo avanzado → Contenido → periodo «Desde el principio» → flecha de descarga → .csv. Con «Subir todas» eliges varios ZIP a la vez y cada uno se guarda con su fecha.</p></div>
         <input type="file" id="yt-file" accept=".zip,.csv" multiple hidden>
+        <input type="file" id="yt-todas" accept=".zip,.csv" multiple hidden>
         <button type="button" class="primary" id="btn-yt">Importar estadísticas de YouTube</button>
+        <button type="button" id="btn-yt-todas" title="Elige varios ZIP a la vez (Ctrl + clic). Cada uno se guarda con su fecha.">Subir todas las estadísticas</button>
         <button type="button" id="btn-dic" hidden>Cargar los datos de diciembre</button>
         <div id="yt-res" class="result" role="status"></div>
       </div>

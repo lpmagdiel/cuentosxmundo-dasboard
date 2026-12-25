@@ -4,7 +4,7 @@ const path = require('path');
 const express = require('express');
 const { open, SERIES, ESTADOS, PLATAFORMAS, ESTADOS_PUB } = require('./src/db');
 const { makeRepo, ValidationError } = require('./src/repo');
-const { importarYoutube } = require('./src/youtube');
+const { importarVarias } = require('./src/youtube');
 
 function createApp(db) {
   const repo = makeRepo(db);
@@ -46,7 +46,7 @@ function createApp(db) {
   app.post('/api/importar-youtube', wrap(req => {
     const archivos = Array.isArray(req.body.archivos) ? req.body.archivos : [];
     if (!archivos.length) throw new ValidationError('Elige el archivo que descargaste de YouTube Studio.');
-    return importarYoutube(repo, archivos.map(a => ({ nombre: String(a.nombre || ''), fecha: a.fecha, datos: Buffer.from(String(a.base64 || ''), 'base64') })));
+    return importarVarias(repo, archivos.map(a => ({ nombre: String(a.nombre || ''), fecha: a.fecha, datos: Buffer.from(String(a.base64 || ''), 'base64') })));
   }));
   app.post('/api/cargar-diciembre', wrap(() => repo.importar(JSON.parse(fs.readFileSync(path.join(__dirname, 'datos', 'metricas-youtube-2026-12.json'), 'utf8')))));
   app.post('/api/canal', wrap(req => repo.upsertCanal(req.body)));

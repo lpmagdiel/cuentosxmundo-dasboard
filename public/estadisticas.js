@@ -110,7 +110,7 @@ function lineas(el, titulo, series, { f, meta = null, yMax = null, puntos = fals
     s += `<text x="${X(d)}" y="${m.y0 + 18}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${fEje(toISO(d))}</text>`;
   }
   if (meta) s += `<line class="meta" x1="${m.x0}" x2="${m.x1}" y1="${Y(meta.v)}" y2="${Y(meta.v)}"/><text class="dato" x="${m.x0 + 6}" y="${Y(meta.v) - 6}">${meta.nombre}</text>`;
-  s += `<clipPath id="${id}"><rect x="${m.x0}" y="${m.y1 - 6}" width="${m.x1 - m.x0 + 8}" height="${m.y0 - m.y1 + 8}"/></clipPath><g clip-path="url(#${id})">`;
+  s += `<clipPath id="${id}"><rect x="${m.x0 - 6}" y="${m.y1 - 6}" width="${m.x1 - m.x0 + 14}" height="${m.y0 - m.y1 + 8}"/></clipPath><g clip-path="url(#${id})">`;
   for (const l of series) {
     s += `<path fill="none" stroke="${l.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="${l.puntos.map((p, i) => `${i ? 'L' : 'M'}${X(toDay(p.fecha)).toFixed(1)},${Y(p.v).toFixed(1)}`).join('')}"/>`;
     const marcas = puntos ? l.puntos.filter(p => p.medido) : [];
@@ -311,7 +311,8 @@ function preparaEstadisticas() {
   addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(h); h = setTimeout(pintaEstadisticas, 150); });
   $('#detalle').addEventListener('close', () => { if (vista.classList.contains('active')) loadEstadisticas(); });
   $('#btn-yt').addEventListener('click', () => $('#yt-file').click());
-  $('#yt-file').addEventListener('change', importaYoutube);
+  $('#btn-yt-todas').addEventListener('click', () => $('#yt-todas').click());
+  $('#yt-file').addEventListener('change', importaYoutube); $('#yt-todas').addEventListener('change', importaYoutube);
   $('#btn-dic').addEventListener('click', async () => {
     try { await api('/cargar-diciembre', { method: 'POST' }); await loadEstadisticas(); toast('Datos de diciembre cargados'); } catch (e) { toast(e.message, true); }
   });
@@ -333,23 +334,27 @@ function preparaEstadisticas() {
 }
 
 async function importaYoutube(e) {
-  const files = [...e.target.files]; const res = $('#yt-res'); const b = $('#btn-yt');
+  const files = [...e.target.files]; const res = $('#yt-res'); const botones = [$('#btn-yt'), $('#btn-yt-todas')];
   if (!files.length) return;
-  b.disabled = true; res.textContent = 'Importando…';
+  botones.forEach(b => (b.disabled = true)); res.textContent = files.length > 1 ? `Importando ${files.length} archivos…` : 'Importando…';
   try {
     const archivos = await Promise.all(files.map(f => new Promise((ok, mal) => {
       const r = new FileReader();
       r.onload = () => ok({ nombre: f.name, fecha: new Date(f.lastModified).toISOString().slice(0, 10), base64: r.result.split(',')[1] || '' });
       r.onerror = () => mal(new Error('No se pudo leer ' + f.name)); r.readAsDataURL(f);
     })));
-    const r = await api('/importar-youtube', { method: 'POST', body: { archivos } });
+    const { exportaciones: xs } = await api('/importar-youtube', { method: 'POST', body: { archivos } });
     await loadEstadisticas();
-    res.innerHTML = `Datos hasta el ${larga(r.fecha)}: ${[r.videos ? `${r.emparejados} de ${r.videos} vídeos` : '', r.dias ? `vistas de ${r.dias} días` : ''].filter(Boolean).join(' y ')}.`
-      + (r.sinCuento.length ? `<details><summary>${r.sinCuento.length} vídeos no corresponden a ningún cuento del panel (sí cuentan en los totales)</summary>${r.sinCuento.map(esc).join('<br>')}</details>` : '')
-      + (r.errores.length ? `<br>Avisos: ${r.errores.map(esc).join('; ')}` : '');
-    toast('Estadísticas importadas');
+    const bien = xs.filter(x => !x.error); const varias = xs.length > 1;
+    const linea = r => (r.error ? `<b>No importado.</b> ${esc(r.error)}`
+      : `Datos hasta el ${larga(r.fecha)}: ${[r.videos ? `${r.emparejados} de ${r.videos} vídeos` : '', r.dias ? `vistas de ${r.dias} días` : ''].filter(Boolean).join(' y ')}.`
+        + (r.aviso ? `<br><b>Aviso:</b> ${esc(r.aviso)}` : '')
+        + (r.errores.length ? `<br><b>Aviso:</b> ${r.errores.map(esc).join('; ')}` : '')
+        + (r.sinCuento.length ? `<details><summary>${r.sinCuento.length} vídeos sin cuento en el panel (sí cuentan en los totales)</summary>${r.sinCuento.map(esc).join('<br>')}</details>` : ''));
+    res.innerHTML = varias ? `<b>${bien.length} de ${xs.length} exportaciones importadas</b><ul>${xs.map(x => `<li><small>${esc(x.nombre)}</small><br>${linea(x)}</li>`).join('')}</ul>` : linea(xs[0]);
+    if (bien.length) toast(varias ? `${bien.length} exportaciones importadas` : 'Estadísticas importadas'); else toast('No se pudo importar', true);
   } catch (err) { res.textContent = err.message; toast('No se pudo importar', true); }
-  b.disabled = false; e.target.value = '';
+  botones.forEach(b => (b.disabled = false)); e.target.value = '';
 }
 
 async function loadEstadisticas() {

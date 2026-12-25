@@ -106,15 +106,17 @@ const suma = (xs, k) => (xs.some(x => x[k] != null) ? xs.reduce((a, x) => a + (x
 const red = (n, d) => (n == null ? null : Number(n.toFixed(d)));
 const sinNulos = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null));
 
-/** archivos: [{ nombre, datos: Buffer, fecha? }]; repo: para emparejar los vídeos con los cuentos. */
-function importarYoutube(repo, archivos) {
+const esZip = a => a.datos.length > 3 && a.datos.readUInt32LE(0) === 0x04034b50;
+
+// Lee los archivos de UNA exportación. archivos: [{ nombre, datos: Buffer, fecha? }]
+function leer(archivos) {
   const csvs = [];
   let nombreFecha = null; let archivoFecha = null;
   for (const a of archivos) {
     const fs = String(a.nombre).match(/\d{4}-\d{2}-\d{2}/g); if (fs) nombreFecha = fs[fs.length - 1];
     if (/^\d{4}-\d{2}-\d{2}$/.test(a.fecha || '')) archivoFecha = a.fecha;
     if (/\.xlsx?$/i.test(a.nombre)) throw new ValidationError('Es un Excel. En YouTube Studio elige «Valores separados por comas (.csv)».');
-    if (a.datos.length > 3 && a.datos.readUInt32LE(0) === 0x04034b50) csvs.push(...unzip(a.datos));
+    if (esZip(a)) csvs.push(...unzip(a.datos));
     else csvs.push(a);
   }
   let tabla = null; let dias = null;
@@ -133,9 +135,18 @@ function importarYoutube(repo, archivos) {
     if (d && v != null) canal.push({ fecha: d, vistas_dia: v });
   }
   canal.sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+  const inicio = canal.length ? canal[0].fecha : null; // primer día del periodo exportado
   while (canal.length && !canal[0].vistas_dia) canal.shift(); // los días antes de estrenar el canal no cuentan
   const dia = (canal.length && canal[canal.length - 1].fecha) || nombreFecha || archivoFecha || new Date().toISOString().slice(0, 10);
+  return { tabla, canal, dia, inicio };
+}
 
+// Guarda una exportación ya leída. Si no cubre todo el canal, solo aprovecha las vistas diarias.
+function aplicar(repo, { tabla, canal, dia, inicio }) {
+  const guardado = repo.estadisticas().canal;
+  const previas = new Map(guardado.map(r => [r.fecha, r.vistas_dia]));
+  for (const r of canal) r.vistas_dia = Math.max(r.vistas_dia, previas.get(r.fecha) || 0); // el último día de una exportación puede estar a medias
+  const nDias = canal.length; let aviso = null;
   const cuentos = []; const sinCuento = []; let nVideos = 0;
   if (tabla) {
     const g = (r, k) => (tabla.c[k] === undefined ? '' : r[tabla.c[k]]);
@@ -164,9 +175,18 @@ function importarYoutube(repo, archivos) {
     }
     const t = total || { vistas: suma(videos, 'vistas'), horas: suma(videos, 'horas'), subs: suma(videos, 'subs'), imp: suma(videos, 'imp') };
     // Los totales deben ser desde el inicio del canal: si bajan respecto a una medición anterior, el periodo es más corto.
-    const antes = repo.estadisticas().canal.filter(r => r.fecha <= dia && r.vistas != null).pop();
-    if (antes && t.vistas != null && t.vistas < antes.vistas) {
-      throw new ValidationError(`El archivo suma ${t.vistas} vistas y el ${antes.fecha} ya había ${antes.vistas}: no cubre todo el canal. En YouTube Studio elige el periodo «Desde el principio» y vuelve a exportar. No se ha cambiado nada.`);
+    const antes = guardado.filter(r => r.fecha <= dia && r.vistas != null).pop();
+    const estreno = videos.map(v => v.pub).filter(Boolean).sort()[0];
+    let motivo = null;
+    if (inicio && estreno && estreno < inicio) motivo = `El periodo empieza el ${inicio} y hay vídeos publicados desde el ${estreno}`;
+    // Un 2 % de margen: YouTube a veces descuenta vistas no válidas.
+    else if (antes && t.vistas != null && t.vistas < antes.vistas * 0.98) motivo = `Suma ${t.vistas} vistas y el ${antes.fecha} ya había ${antes.vistas}`;
+    if (motivo) {
+      const consejo = 'no cubre todo el canal. En YouTube Studio elige el periodo «Desde el principio» y vuelve a exportar.';
+      if (!nDias) throw new ValidationError(`${motivo}: ${consejo} No se ha cambiado nada.`);
+      aviso = `${motivo}: ${consejo} Solo se han guardado las vistas diarias.`;
+      const r = repo.importar({ canal, cuentos: [] });
+      return { fecha: dia, videos: 0, emparejados: 0, dias: nDias, sinCuento: [], aviso, errores: r.errores };
     }
     const largos = videos.filter(v => v.plat === 'youtube');
     const med = sinNulos({ fecha: dia, vistas: t.vistas, horas: red(t.horas, 1), horas_largos: red(suma(largos, 'horas'), 1), suscriptores: t.subs == null ? null : Math.max(0, t.subs), impresiones: t.imp, ctr: t.ctr });
@@ -174,7 +194,40 @@ function importarYoutube(repo, archivos) {
     if (ultimo) Object.assign(ultimo, med); else canal.push(med);
   }
   const res = repo.importar({ canal, cuentos });
-  return { fecha: dia, videos: nVideos, emparejados: nVideos - sinCuento.length, dias: dias ? canal.length : 0, sinCuento, errores: res.errores };
+  return { fecha: dia, videos: nVideos, emparejados: nVideos - sinCuento.length, dias: nDias, sinCuento, aviso, errores: res.errores };
 }
 
-module.exports = { importarYoutube, parseCSV, num, fecha };
+const importarYoutube = (repo, archivos) => aplicar(repo, leer(archivos));
+
+// Reparte los archivos en exportaciones: cada ZIP es una; los CSV sueltos se juntan por el «(1)», «(2)»… del nombre.
+function separar(archivos) {
+  const grupos = new Map();
+  archivos.forEach((a, i) => {
+    const m = String(a.nombre).match(/\((\d+)\)\.csv$/i);
+    const k = esZip(a) ? `zip${i}` : /\.csv$/i.test(a.nombre) ? `csv${m ? m[1] : ''}` : `otro${i}`;
+    if (!grupos.has(k)) grupos.set(k, []);
+    grupos.get(k).push(a);
+  });
+  return [...grupos.values()];
+}
+
+/** Importa una o varias exportaciones, de la más antigua a la más reciente. Si una falla, sigue con las demás. */
+function importarVarias(repo, archivos) {
+  const leidas = separar(archivos).map(g => {
+    const nombre = g.map(a => a.nombre).join(' + ');
+    try { return { nombre, datos: leer(g) }; } catch (e) {
+      if (!(e instanceof ValidationError) && !(e instanceof RangeError) && !String(e.code).startsWith('Z_')) throw e;
+      return { nombre, error: e instanceof ValidationError ? e.message : 'El archivo está dañado o incompleto.' };
+    }
+  });
+  leidas.sort((a, b) => (a.datos ? a.datos.dia : '9') < (b.datos ? b.datos.dia : '9') ? -1 : 1);
+  return { exportaciones: leidas.map(({ nombre, datos, error }) => {
+    if (error) return { nombre, error };
+    try { return { nombre, ...aplicar(repo, datos) }; } catch (e) {
+      if (!(e instanceof ValidationError)) throw e;
+      return { nombre, error: e.message };
+    }
+  }) };
+}
+
+module.exports = { importarYoutube, importarVarias, parseCSV, num, fecha };

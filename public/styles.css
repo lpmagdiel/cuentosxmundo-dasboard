@@ -174,3 +174,4 @@ dialog::backdrop { background: rgba(46, 46, 56, .45); }
 .importar-yt { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; } .importar-yt > div:first-child { flex: 1; min-width: 240px; }
 #view-estadisticas .importar-yt .sub { margin: 2px 0 0; } .importar-yt .result { flex-basis: 100%; font-size: 13px; white-space: normal; } button:disabled { opacity: .55; cursor: default; }
 button[hidden] { display: none; }
+.importar-yt ul { margin: 6px 0 0; padding-left: 18px; } .importar-yt li { margin-bottom: 6px; } .importar-yt li small { color: var(--muted); overflow-wrap: anywhere; }

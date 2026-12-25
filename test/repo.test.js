@@ -119,7 +119,7 @@ a3,Tico y la merienda 🍎 Aprende a contar,"Dec 4, 2026",295,27,1.3984,,72,5.56
 a4,"Grande y pequeño, arriba y abajo ⬆️ Aprende con Tico","Dec 10, 2026",119,1,0.0004,,34,0
 a5,Vídeo de otra cosa,"Dec 10, 2026",400,10,1,,34,0
 `;
-  const dias = 'Fecha,Visualizaciones\n2026-12-09,0\n2026-12-10,787\n2026-12-11,895\n';
+  const dias = 'Fecha,Visualizaciones\n2026-11-20,0\n2026-12-10,787\n2026-12-11,895\n';
   // ZIP mínimo con los dos CSV
   const partes = []; const central = []; let off = 0;
   for (const [n, t] of [['Datos de la tabla.csv', tabla], ['Totales.csv', dias]]) {
@@ -142,4 +142,26 @@ a5,Vídeo de otra cosa,"Dec 10, 2026",400,10,1,,34,0
   assert.deepStrictEqual([c.vistas, c.vistas_dia, c.horas, c.horas_largos, c.suscriptores], [2150, 895, 25.5, 4.7, 7]);
   assert.throws(() => importarYoutube(r, [{ nombre: 'x 2026-12-20.csv', datos: Buffer.from(tabla.replace('2150', '900')) }]), /Desde el principio/);
   assert.throws(() => importarYoutube(r, [{ nombre: 'x.csv', datos: Buffer.from('hola,que\n1,2\n') }]), /No encuentro/);
+});
+
+test('importa varias exportaciones a la vez, ordenadas por fecha y sin parar por una mala', () => {
+  const { importarVarias } = require('../src/youtube');
+  const r = fresh();
+  r.importar([{ codigo: 'P1', titulo: 'Caperucita Roja' }]);
+  const tabla = (v, h, s) => Buffer.from(`Contenido,Título del vídeo,Hora de publicación del vídeo,Duración,Visualizaciones,Tiempo de visualización (horas),Suscriptores\nTotal,,,,${v},${h},${s}\na,Caperucita Roja 🐺 Cuento completo,"Nov 25, 2026",394,${v},${h},${s}\n`);
+  const dias = (...xs) => Buffer.from('Fecha,Visualizaciones\n' + xs.map(x => x.join(',')).join('\n'));
+  const { exportaciones: x } = importarVarias(r, [
+    { nombre: 'Datos de la tabla (2).csv', datos: tabla(300, 20, 6) }, { nombre: 'Totales (2).csv', datos: dias(['2026-11-24', 0], ['2026-12-19', 200]) },
+    { nombre: 'Datos de la tabla.csv', datos: tabla(100, 10, 2) }, { nombre: 'Totales.csv', datos: dias(['2026-11-24', 0], ['2026-12-11', 100]) },
+    { nombre: 'Datos de la tabla (3).csv', datos: tabla(400, 5, 1) }, { nombre: 'Totales (3).csv', datos: dias(['2026-12-20', 50], ['2026-12-26', 70]) },
+    { nombre: 'notas.csv (4).csv', datos: Buffer.from('a,b\n1,2\n') },
+  ]);
+  assert.deepStrictEqual(x.map(e => e.fecha), ['2026-12-11', '2026-12-19', '2026-12-26', undefined]);
+  assert.match(x[2].aviso, /Desde el principio/); // periodo parcial: solo vistas diarias
+  assert.match(x[3].error, /No encuentro/);
+  const e = r.estadisticas();
+  assert.deepStrictEqual(e.canal.filter(c => c.vistas != null).map(c => [c.fecha, c.vistas, c.horas_largos]), [['2026-12-11', 100, 10], ['2026-12-19', 300, 20]]);
+  assert.strictEqual(e.canal[e.canal.length - 1].vistas_dia, 70);
+  assert.strictEqual(e.videos[0].vistas, 300);
+  assert.strictEqual(r.getCuento('P1').publicaciones[0].metricas.length, 2);
 });
