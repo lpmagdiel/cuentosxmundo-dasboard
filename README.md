@@ -88,8 +88,9 @@ Lee las tablas de cuentos originales y populares y los textos de publicación (�
 
 ## Datos incluidos
 
-- `datos/inicial.json`: todo lo que hay hasta el 19-12-2026 (O1–O17 y P1–P45), con los textos de publicación de O1–O17 y P1–P30. Úsalo en una instalación nueva.
+- `datos/inicial.json`: los cuentos O1–O22 y P1–P45, con los textos de publicación de O1–O22 y P1–P30. Úsalo en una instalación nueva.
 - `datos/populares-textos.json`: solo los textos de publicación de P1–P30 (TikTok, Shorts y YouTube, con capítulos y duraciones reales cuando existen), sacados de los guiones del proyecto. Si ya importaste `inicial.json` antes de esta versión, importa este archivo (modo fusionar) para añadirlos.
+- `datos/originales-o18-o22.json`: solo los cuentos de Tico O18–O22 (fichas y textos de publicación). Impórtalo en modo fusionar si ya tenías el dashboard.
 
 En P4, P9, P26 y P29 el guion no tenía texto de TikTok, y en P14, P20 y P25 no tenía título ni descripción de YouTube: se han propuesto a partir de la otra plataforma y lo indica la nota de cada cuento. Los títulos de YouTube de más de 100 caracteres se han acortado quitando el segmento del medio.
 
