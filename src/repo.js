@@ -6,7 +6,9 @@ const CUENTO_FIELDS = ['serie', 'numero', 'titulo', 'tema', 'origen', 'estilo', 
   'dur_corto', 'dur_youtube', 'archivo_corto', 'archivo_youtube', 'portada_vertical', 'portada_horizontal', 'notas'];
 const PUB_FIELDS = ['estado', 'titulo', 'descripcion', 'etiquetas', 'capitulos', 'comentario_fijado', 'portada',
   'fecha_programada', 'fecha_publicada', 'url', 'notas'];
-const MET_FIELDS = ['vistas', 'me_gusta', 'comentarios', 'compartidos', 'suscriptores', 'retencion', 'notas'];
+const MET_FIELDS = ['vistas', 'me_gusta', 'comentarios', 'compartidos', 'suscriptores', 'retencion', 'horas', 'impresiones', 'ctr', 'notas'];
+const CANAL_FIELDS = ['vistas_dia', 'vistas', 'horas_largos', 'horas', 'suscriptores', 'impresiones', 'ctr', 'notas'];
+const ENTEROS = ['vistas', 'vistas_dia', 'me_gusta', 'comentarios', 'compartidos', 'suscriptores', 'impresiones'];
 
 class ValidationError extends Error {}
 
@@ -39,6 +41,23 @@ function validateCuento(c) {
 function validatePub(p, plataforma) {
   if (!PLATAFORMAS.includes(plataforma)) throw new ValidationError(`Plataforma no válida: ${plataforma}. Usa: ${PLATAFORMAS.join(', ')}.`);
   if (p.estado !== undefined && p.estado !== null && !ESTADOS_PUB.includes(p.estado)) throw new ValidationError(`Estado de publicación no válido: ${p.estado}. Usa: ${ESTADOS_PUB.join(', ')}.`);
+}
+
+function validFecha(v) {
+  const fecha = clean(v) || new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new ValidationError(`Fecha no válida: ${fecha}. Usa AAAA-MM-DD.`);
+  return fecha;
+}
+
+// Every measurement except the notes is a number >= 0; counts are rounded to integers.
+function numeros(data) {
+  for (const k of Object.keys(data)) {
+    if (k === 'notas' || data[k] === null) continue;
+    const n = Number(data[k]);
+    if (!Number.isFinite(n) || n < 0) throw new ValidationError(`${k} debe ser un número positivo.`);
+    data[k] = ENTEROS.includes(k) ? Math.round(n) : n;
+  }
+  return data;
 }
 
 function makeRepo(db) {
@@ -107,17 +126,8 @@ function makeRepo(db) {
   function upsertMetrica(publicacionId, input) {
     const pub = db.prepare('SELECT * FROM publicaciones WHERE id = ?').get(publicacionId);
     if (!pub) throw new ValidationError(`No existe la publicación ${publicacionId}.`);
-    const fecha = clean(input.fecha) || new Date().toISOString().slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new ValidationError(`Fecha no válida: ${fecha}. Usa AAAA-MM-DD.`);
-    const data = pick(input, MET_FIELDS);
-    for (const k of ['vistas', 'me_gusta', 'comentarios', 'compartidos', 'suscriptores']) {
-      if (data[k] !== undefined && data[k] !== null) {
-        const n = Number(data[k]);
-        if (!Number.isFinite(n) || n < 0) throw new ValidationError(`${k} debe ser un número positivo.`);
-        data[k] = Math.round(n);
-      }
-    }
-    if (data.retencion !== undefined && data.retencion !== null) data.retencion = Number(data.retencion);
+    const fecha = validFecha(input.fecha);
+    const data = numeros(pick(input, MET_FIELDS));
     const existing = db.prepare('SELECT id FROM metricas WHERE publicacion_id = ? AND fecha = ?').get(publicacionId, fecha);
     if (existing) {
       if (Object.keys(data).length) db.prepare(`UPDATE metricas SET ${Object.keys(data).map(k => `${k} = @${k}`).join(', ')} WHERE id = @id`).run({ id: existing.id, ...data });
@@ -126,6 +136,39 @@ function makeRepo(db) {
     const cols = ['publicacion_id', 'fecha', ...Object.keys(data)];
     const r = db.prepare(`INSERT INTO metricas (${cols.join(',')}) VALUES (${cols.map(c => '@' + c).join(',')})`).run({ publicacion_id: publicacionId, fecha, ...data });
     return { accion: 'creado', id: r.lastInsertRowid };
+  }
+
+  function upsertCanal(input) {
+    const fecha = validFecha(input && input.fecha);
+    const data = numeros(pick(input, CANAL_FIELDS));
+    const keys = Object.keys(data);
+    if (!keys.length) throw new ValidationError('Escribe al menos un dato del canal (vistas, horas, suscriptores…).');
+    const existing = db.prepare('SELECT fecha FROM canal WHERE fecha = ?').get(fecha);
+    if (existing) db.prepare(`UPDATE canal SET ${keys.map(k => `${k} = @${k}`).join(', ')} WHERE fecha = @fecha`).run({ fecha, ...data });
+    else db.prepare(`INSERT INTO canal (fecha,${keys.join(',')}) VALUES (@fecha,${keys.map(k => '@' + k).join(',')})`).run({ fecha, ...data });
+    return { accion: existing ? 'actualizado' : 'creado', fecha };
+  }
+  const listCanal = () => db.prepare('SELECT * FROM canal ORDER BY fecha').all();
+
+  // Raw data for the Estadísticas tab. For each publication, the most recent known value of every metric.
+  function estadisticas() {
+    const videos = new Map();
+    for (const m of db.prepare(`
+      SELECT m.*, p.plataforma, p.fecha_publicada, c.codigo, c.titulo, c.serie
+      FROM metricas m JOIN publicaciones p ON p.id = m.publicacion_id JOIN cuentos c ON c.id = p.cuento_id
+      ORDER BY m.fecha`).all()) {
+      const v = videos.get(m.publicacion_id) || { codigo: m.codigo, titulo: m.titulo, serie: m.serie, plataforma: m.plataforma, fecha_publicada: m.fecha_publicada };
+      v.fecha = m.fecha;
+      for (const f of MET_FIELDS) if (f !== 'notas' && m[f] !== null) v[f] = m[f];
+      videos.set(m.publicacion_id, v);
+    }
+    const publicadas = db.prepare(`
+      SELECT plataforma, substr(fecha_publicada, 1, 10) AS fecha FROM publicaciones
+      WHERE estado = 'publicado' AND fecha_publicada IS NOT NULL ORDER BY fecha_publicada`).all();
+    const aj = getAjustes();
+    const meta = (k, def) => (Number(aj[k]) > 0 ? Number(aj[k]) : def);
+    return { canal: listCanal(), videos: [...videos.values()], publicadas,
+      metas: { horas: meta('meta_horas', 8000), suscriptores: meta('meta_suscriptores', 1000) } };
   }
 
   function getCuento(codigo) {
@@ -212,7 +255,7 @@ function makeRepo(db) {
 
   /**
    * Import JSON. Accepted shapes:
-   *  { cuentos: [ { codigo, titulo, ..., publicaciones: [ { plataforma, ..., metricas: [ {fecha, vistas, ...} ] } ] } ], ajustes: {…} }
+   *  { cuentos: [ { codigo, titulo, ..., publicaciones: [ { plataforma, ..., metricas: [ {fecha, vistas, ...} ] } ] } ], canal: [ {fecha, vistas_dia, horas_largos, ...} ], ajustes: {…} }
    *  [ { codigo, ... } ]                  (a bare list of cuentos)
    *  { codigo, ... }                      (a single cuento)
    *  publicaciones may also be an object keyed by platform: { tiktok: {...}, youtube: {...} }
@@ -221,15 +264,16 @@ function makeRepo(db) {
   function importar(payload, { modo = 'fusionar' } = {}) {
     if (typeof payload === 'string') payload = JSON.parse(payload);
     let cuentos; let ajustes;
+    const canal = payload && Array.isArray(payload.canal) ? payload.canal : [];
     if (Array.isArray(payload)) cuentos = payload;
     else if (payload && Array.isArray(payload.cuentos)) { cuentos = payload.cuentos; ajustes = payload.ajustes; }
     else if (payload && payload.codigo) cuentos = [payload];
-    else if (payload && payload.ajustes) { cuentos = []; ajustes = payload.ajustes; }
+    else if (payload && (payload.ajustes || canal.length)) { cuentos = []; ajustes = payload.ajustes; }
     else throw new ValidationError('El JSON no tiene el formato esperado: necesita una lista «cuentos» (o un cuento con «codigo»).');
 
-    const res = { cuentos: { creados: 0, actualizados: 0 }, publicaciones: { creadas: 0, actualizadas: 0 }, metricas: { creadas: 0, actualizadas: 0 }, ajustes: 0, errores: [] };
+    const res = { cuentos: { creados: 0, actualizados: 0 }, publicaciones: { creadas: 0, actualizadas: 0 }, metricas: { creadas: 0, actualizadas: 0 }, canal: { creadas: 0, actualizadas: 0 }, ajustes: 0, errores: [] };
     const tx = db.transaction(() => {
-      if (modo === 'reemplazar') { db.prepare('DELETE FROM metricas').run(); db.prepare('DELETE FROM publicaciones').run(); db.prepare('DELETE FROM cuentos').run(); }
+      if (modo === 'reemplazar') { db.prepare('DELETE FROM metricas').run(); db.prepare('DELETE FROM publicaciones').run(); db.prepare('DELETE FROM cuentos').run(); db.prepare('DELETE FROM canal').run(); }
       cuentos.forEach((c, i) => {
         const label = c && c.codigo ? c.codigo : `#${i + 1}`;
         try {
@@ -250,6 +294,14 @@ function makeRepo(db) {
           res.errores.push(`${label}: ${e.message}`);
         }
       });
+      for (const m of canal) {
+        try {
+          if (upsertCanal(m).accion === 'creado') res.canal.creadas++; else res.canal.actualizadas++;
+        } catch (e) {
+          if (!(e instanceof ValidationError)) throw e;
+          res.errores.push(`canal ${(m && m.fecha) || '(sin fecha)'}: ${e.message}`);
+        }
+      }
       if (ajustes) { setAjustes(ajustes, { replace: modo === 'reemplazar' }); res.ajustes = Object.keys(ajustes).length; }
     });
     tx();
@@ -273,11 +325,13 @@ function makeRepo(db) {
       });
       return out;
     });
-    return { formato: 'cuentosxmundo-dashboard', version: 1, exportado: new Date().toISOString(), ajustes: getAjustes(), cuentos };
+    return { formato: 'cuentosxmundo-dashboard', version: 1, exportado: new Date().toISOString(), ajustes: getAjustes(),
+      canal: listCanal().map(r => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null))), cuentos };
   }
 
   return { upsertCuento, upsertPublicacion, upsertMetrica, getCuento, listCuentos, deleteCuento, resumen, calendario,
-    getAjustes, setAjustes, importar, exportar,
+    getAjustes, setAjustes, importar, exportar, estadisticas, upsertCanal,
+    deleteCanal: fecha => db.prepare('DELETE FROM canal WHERE fecha = ?').run(fecha).changes,
     deleteMetrica: id => db.prepare('DELETE FROM metricas WHERE id = ?').run(id).changes };
 }
 

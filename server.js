@@ -40,6 +40,10 @@ function createApp(db) {
   app.post('/api/publicaciones/:id/metricas', wrap(req => repo.upsertMetrica(Number(req.params.id), req.body)));
   app.delete('/api/metricas/:id', wrap(req => ({ borrados: repo.deleteMetrica(Number(req.params.id)) })));
 
+  app.get('/api/estadisticas', wrap(() => repo.estadisticas()));
+  app.post('/api/canal', wrap(req => repo.upsertCanal(req.body)));
+  app.delete('/api/canal/:fecha', wrap(req => ({ borrados: repo.deleteCanal(req.params.fecha) })));
+
   app.get('/api/ajustes', wrap(() => repo.getAjustes()));
   app.put('/api/ajustes', wrap(req => repo.setAjustes(req.body)));
 

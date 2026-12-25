@@ -1,0 +1,921 @@
+{
+ "nota": "Métricas reales de YouTube Studio: por vídeo y vistas diarias hasta el 11-12-2026; totales del canal del 11 y del 19-12-2026.",
+ "canal": [
+  {
+   "fecha": "2026-11-25",
+   "vistas_dia": 67
+  },
+  {
+   "fecha": "2026-11-26",
+   "vistas_dia": 14
+  },
+  {
+   "fecha": "2026-11-27",
+   "vistas_dia": 56
+  },
+  {
+   "fecha": "2026-11-28",
+   "vistas_dia": 80
+  },
+  {
+   "fecha": "2026-11-29",
+   "vistas_dia": 171
+  },
+  {
+   "fecha": "2026-11-30",
+   "vistas_dia": 285
+  },
+  {
+   "fecha": "2026-12-01",
+   "vistas_dia": 585
+  },
+  {
+   "fecha": "2026-12-02",
+   "vistas_dia": 241
+  },
+  {
+   "fecha": "2026-12-03",
+   "vistas_dia": 122
+  },
+  {
+   "fecha": "2026-12-04",
+   "vistas_dia": 128
+  },
+  {
+   "fecha": "2026-12-05",
+   "vistas_dia": 145
+  },
+  {
+   "fecha": "2026-12-06",
+   "vistas_dia": 236
+  },
+  {
+   "fecha": "2026-12-07",
+   "vistas_dia": 229
+  },
+  {
+   "fecha": "2026-12-08",
+   "vistas_dia": 826
+  },
+  {
+   "fecha": "2026-12-09",
+   "vistas_dia": 789
+  },
+  {
+   "fecha": "2026-12-10",
+   "vistas_dia": 587
+  },
+  {
+   "fecha": "2026-12-11",
+   "vistas_dia": 895,
+   "vistas": 5456,
+   "horas_largos": 88.2,
+   "horas": 100.7,
+   "suscriptores": 19,
+   "impresiones": 167962,
+   "ctr": 1.65
+  },
+  {
+   "fecha": "2026-12-19",
+   "vistas": 12675,
+   "horas_largos": 150.0,
+   "horas": 178.1,
+   "suscriptores": 37
+  }
+ ],
+ "cuentos": [
+  {
+   "codigo": "O1",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-27",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 528,
+       "horas": 5.362,
+       "impresiones": 8636,
+       "ctr": 1.88,
+       "suscriptores": 2,
+       "retencion": 9.2,
+       "notas": "Suma de las dos versiones subidas a YouTube."
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-27",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 71,
+       "horas": 1.017,
+       "impresiones": 612,
+       "ctr": 0.82,
+       "suscriptores": 0,
+       "retencion": 30.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "O2",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-01",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 264,
+       "horas": 3.71,
+       "impresiones": 11135,
+       "ctr": 1.78,
+       "suscriptores": 0,
+       "retencion": 18.4,
+       "notas": "Suma de las dos versiones subidas a YouTube."
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-30",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 23,
+       "horas": 0.211,
+       "impresiones": 119,
+       "ctr": 3.36,
+       "suscriptores": 0,
+       "retencion": 21.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "O3",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-07",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 316,
+       "horas": 5.43,
+       "impresiones": 15984,
+       "ctr": 1.51,
+       "suscriptores": 2,
+       "retencion": 22.8
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-07",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 9,
+       "horas": 0.029,
+       "impresiones": 74,
+       "ctr": 4.05,
+       "suscriptores": 0,
+       "retencion": 7.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "O4",
+   "publicaciones": [
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-11",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 1,
+       "horas": 0.001,
+       "impresiones": 47,
+       "ctr": 0.0,
+       "retencion": 2.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "O5",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-04",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 26,
+       "horas": 0.696,
+       "impresiones": 506,
+       "ctr": 2.96,
+       "suscriptores": 0,
+       "retencion": 35.4
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-04",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 15,
+       "horas": 0.189,
+       "impresiones": 196,
+       "ctr": 0.51,
+       "suscriptores": 0,
+       "retencion": 31.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "O7",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-11",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 309,
+       "horas": 2.088,
+       "impresiones": 20171,
+       "ctr": 1.46,
+       "retencion": 10.0
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-10",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 1,
+       "horas": 0.0,
+       "impresiones": 34,
+       "ctr": 0.0,
+       "retencion": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P1",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-25",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 286,
+       "horas": 8.003,
+       "impresiones": 8740,
+       "ctr": 2.23,
+       "suscriptores": 1,
+       "retencion": 25.6
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-25",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 192,
+       "horas": 2.042,
+       "impresiones": 1955,
+       "ctr": 3.17,
+       "suscriptores": 0,
+       "retencion": 24.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P2",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-26",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 67,
+       "horas": 3.902,
+       "impresiones": 935,
+       "ctr": 2.99,
+       "suscriptores": 0,
+       "retencion": 48.5
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-26",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 29,
+       "horas": 0.114,
+       "impresiones": 221,
+       "ctr": 0.9,
+       "suscriptores": 0,
+       "retencion": 10.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P3",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-27",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 133,
+       "horas": 5.096,
+       "impresiones": 9026,
+       "ctr": 0.83,
+       "suscriptores": 0,
+       "retencion": 35.0
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-27",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 42,
+       "horas": 0.459,
+       "impresiones": 357,
+       "ctr": 2.24,
+       "suscriptores": 0,
+       "retencion": 25.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P4",
+   "publicaciones": [
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-28",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 1299,
+       "horas": 7.241,
+       "impresiones": 9751,
+       "ctr": 4.69,
+       "suscriptores": 4,
+       "retencion": 17.4
+      }
+     ]
+    },
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-28",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 143,
+       "horas": 2.38,
+       "impresiones": 8733,
+       "ctr": 1.2,
+       "suscriptores": 0,
+       "retencion": 18.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P5",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-29",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 302,
+       "horas": 5.021,
+       "impresiones": 20883,
+       "ctr": 1.1,
+       "suscriptores": 1,
+       "retencion": 16.5
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-28",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 37,
+       "horas": 0.311,
+       "impresiones": 250,
+       "ctr": 1.2,
+       "suscriptores": 3,
+       "retencion": 22.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P6",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-29",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 438,
+       "horas": 7.13,
+       "impresiones": 25676,
+       "ctr": 1.41,
+       "suscriptores": 1,
+       "retencion": 16.6
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-11-30",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 3,
+       "horas": 0.006,
+       "impresiones": 89,
+       "ctr": 1.12,
+       "suscriptores": 0,
+       "retencion": 5.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P7",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-01",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 124,
+       "horas": 7.861,
+       "impresiones": 186,
+       "ctr": 2.69,
+       "suscriptores": 0,
+       "retencion": 74.6
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-01",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 29,
+       "horas": 0.187,
+       "impresiones": 719,
+       "ctr": 1.39,
+       "suscriptores": 0,
+       "retencion": 19.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P8",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-02",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 4,
+       "horas": 0.004,
+       "impresiones": 124,
+       "ctr": 3.23,
+       "suscriptores": 0,
+       "retencion": 1.1
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-02",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 2,
+       "horas": 0.035,
+       "impresiones": 144,
+       "ctr": 0.0,
+       "suscriptores": 0,
+       "retencion": 50.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P9",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-03",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 94,
+       "horas": 6.605,
+       "impresiones": 137,
+       "ctr": 5.11,
+       "suscriptores": 0,
+       "retencion": 79.0
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-03",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 38,
+       "horas": 0.299,
+       "impresiones": 323,
+       "ctr": 2.17,
+       "suscriptores": 0,
+       "retencion": 27.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P10",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-04",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 12,
+       "horas": 0.239,
+       "impresiones": 138,
+       "ctr": 6.52,
+       "suscriptores": 0,
+       "retencion": 19.4
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-04",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 4,
+       "horas": 0.052,
+       "impresiones": 105,
+       "ctr": 1.9,
+       "suscriptores": 0,
+       "retencion": 42.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P11",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-05",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 1,
+       "horas": 0.008,
+       "impresiones": 75,
+       "ctr": 1.33,
+       "suscriptores": 0,
+       "retencion": 9.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P12",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-06",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 52,
+       "horas": 2.731,
+       "impresiones": 907,
+       "ctr": 2.21,
+       "suscriptores": 0,
+       "retencion": 51.8
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-06",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 10,
+       "horas": 0.072,
+       "impresiones": 253,
+       "ctr": 1.58,
+       "suscriptores": 0,
+       "retencion": 24.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P13",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-07",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 65,
+       "horas": 2.549,
+       "impresiones": 2099,
+       "ctr": 1.81,
+       "suscriptores": 0,
+       "retencion": 36.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P14",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-08",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 3,
+       "horas": 0.214,
+       "impresiones": 48,
+       "ctr": 4.17,
+       "suscriptores": 0,
+       "retencion": 72.8
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-08",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 1,
+       "horas": 0.0,
+       "impresiones": 31,
+       "ctr": 0.0,
+       "retencion": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P15",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-09",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 173,
+       "horas": 3.202,
+       "impresiones": 11756,
+       "ctr": 1.11,
+       "suscriptores": 0,
+       "retencion": 20.4
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-09",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 1,
+       "horas": 0.0,
+       "impresiones": 6,
+       "ctr": 0.0,
+       "retencion": 1.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P16",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-10",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 47,
+       "horas": 0.284,
+       "impresiones": 4094,
+       "ctr": 0.93,
+       "suscriptores": 1,
+       "retencion": 6.8
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-10",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 1,
+       "horas": 0.0,
+       "impresiones": 28,
+       "ctr": 0.0,
+       "retencion": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P17",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-11",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 25,
+       "horas": 0.257,
+       "impresiones": 1837,
+       "ctr": 1.14,
+       "retencion": 10.3
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-11",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 0,
+       "horas": 0.0,
+       "impresiones": 24,
+       "ctr": 4.17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "P21",
+   "publicaciones": [
+    {
+     "plataforma": "youtube",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-05",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 216,
+       "horas": 15.384,
+       "impresiones": 546,
+       "ctr": 3.11,
+       "suscriptores": 0,
+       "retencion": 75.4
+      }
+     ]
+    },
+    {
+     "plataforma": "shorts",
+     "estado": "publicado",
+     "fecha_publicada": "2026-12-05",
+     "metricas": [
+      {
+       "fecha": "2026-12-11",
+       "vistas": 19,
+       "horas": 0.188,
+       "impresiones": 192,
+       "ctr": 1.56,
+       "suscriptores": 0,
+       "retencion": 27.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

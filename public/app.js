@@ -45,7 +45,7 @@ const chip = (estado, plat) => {
 function show(view) {
   $$('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
-  ({ resumen: loadResumen, cuentos: loadCuentos, calendario: loadCalendario, ajustes: loadAjustes })[view]?.();
+  ({ resumen: loadResumen, cuentos: loadCuentos, estadisticas: loadEstadisticas, calendario: loadCalendario, ajustes: loadAjustes })[view]?.();
   history.replaceState(null, '', '#' + view);
 }
 $$('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
@@ -201,19 +201,20 @@ function pubHTML(c, plat) {
     <button type="button" class="primary" id="btn-guardar-pub">Guardar</button>
   </div>
   <h3 class="mt">Métricas</h3>
-  ${p.id ? `<table class="metricas">
-    <thead><tr><th>Fecha</th><th>Vistas</th><th>Me gusta</th><th>Comentarios</th><th>Compartidos</th><th>Suscriptores</th><th>Retención %</th><th></th></tr></thead>
+  ${p.id ? `<div class="scroll"><table class="metricas">
+    <thead><tr><th>Fecha</th><th>Vistas</th><th>Me gusta</th><th>Comentarios</th><th>Compartidos</th><th>Suscriptores</th><th>Retención %</th><th>Horas</th><th>Impresiones</th><th>CTR %</th><th></th></tr></thead>
     <tbody>
-      ${met.map(m => `<tr><td>${m.fecha}</td><td>${fmtN(m.vistas)}</td><td>${fmtN(m.me_gusta)}</td><td>${fmtN(m.comentarios)}</td><td>${fmtN(m.compartidos)}</td><td>${fmtN(m.suscriptores)}</td><td>${m.retencion ?? '—'}</td>
+      ${met.map(m => `<tr><td>${m.fecha}</td><td>${fmtN(m.vistas)}</td><td>${fmtN(m.me_gusta)}</td><td>${fmtN(m.comentarios)}</td><td>${fmtN(m.compartidos)}</td><td>${fmtN(m.suscriptores)}</td><td>${fmtN(m.retencion)}</td><td>${fmtN(m.horas)}</td><td>${fmtN(m.impresiones)}</td><td>${fmtN(m.ctr)}</td>
         <td><button type="button" class="small danger" data-delmet="${m.id}">✕</button></td></tr>`).join('')}
       <tr id="met-new">
         <td><input type="date" name="fecha" value="${new Date().toISOString().slice(0, 10)}"></td>
         <td><input type="number" min="0" name="vistas"></td><td><input type="number" min="0" name="me_gusta"></td>
         <td><input type="number" min="0" name="comentarios"></td><td><input type="number" min="0" name="compartidos"></td>
         <td><input type="number" min="0" name="suscriptores"></td><td><input type="number" min="0" max="100" step="0.1" name="retencion"></td>
+        <td><input type="number" min="0" step="any" name="horas"></td><td><input type="number" min="0" name="impresiones"></td><td><input type="number" min="0" max="100" step="any" name="ctr"></td>
         <td><button type="button" class="small primary" id="btn-add-met">Añadir</button></td>
       </tr>
-    </tbody></table>
+    </tbody></table></div>
     <p class="hint">Si anotas otra medición con la misma fecha, se sustituye.</p>`
     : '<p class="hint">Guarda la publicación para poder anotar métricas.</p>'}`;
 }
@@ -334,6 +335,7 @@ $('#btn-importar').addEventListener('click', async () => {
       `Cuentos: ${r.cuentos.creados} nuevos, ${r.cuentos.actualizados} actualizados\n` +
       `Publicaciones: ${r.publicaciones.creadas} nuevas, ${r.publicaciones.actualizadas} actualizadas\n` +
       `Métricas: ${r.metricas.creadas} nuevas, ${r.metricas.actualizadas} actualizadas\n` +
+      (r.canal.creadas + r.canal.actualizadas ? `Datos del canal: ${r.canal.creadas} nuevos, ${r.canal.actualizadas} actualizados\n` : '') +
       (r.ajustes ? `Ajustes: ${r.ajustes}\n` : '') +
       (r.errores.length ? `\nAvisos:\n- ${r.errores.join('\n- ')}` : '');
     toast('Importación terminada');

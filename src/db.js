@@ -63,8 +63,24 @@ CREATE TABLE IF NOT EXISTS metricas (
   compartidos     INTEGER,
   suscriptores    INTEGER,                -- suscriptores ganados con este vídeo
   retencion       REAL,                   -- % de visualización media
+  horas           REAL,                   -- horas de visualización
+  impresiones     INTEGER,                -- impresiones de la miniatura
+  ctr             REAL,                   -- % de clics de la miniatura
   notas           TEXT,
   UNIQUE (publicacion_id, fecha)
+);
+
+-- Datos del canal de YouTube por fecha. vistas_dia es lo de ese día; el resto son totales acumulados hasta esa fecha.
+CREATE TABLE IF NOT EXISTS canal (
+  fecha         TEXT PRIMARY KEY,         -- YYYY-MM-DD
+  vistas_dia    INTEGER,
+  vistas        INTEGER,
+  horas_largos  REAL,                     -- solo vídeos largos: las que cuentan para monetizar
+  horas         REAL,                     -- largos + Shorts
+  suscriptores  INTEGER,
+  impresiones   INTEGER,
+  ctr           REAL,
+  notas         TEXT
 );
 
 CREATE TABLE IF NOT EXISTS ajustes (
@@ -82,6 +98,11 @@ function open(file = DEFAULT_PATH) {
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
   db.exec(SCHEMA);
+  // Bases de datos creadas antes de la pestaña Estadísticas: añadir las columnas nuevas sin tocar los datos.
+  const cols = new Set(db.prepare('PRAGMA table_info(metricas)').all().map(c => c.name));
+  for (const [name, type] of [['horas', 'REAL'], ['impresiones', 'INTEGER'], ['ctr', 'REAL']]) {
+    if (!cols.has(name)) db.exec(`ALTER TABLE metricas ADD COLUMN ${name} ${type}`);
+  }
   return db;
 }
 

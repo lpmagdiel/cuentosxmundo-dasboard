@@ -21,6 +21,7 @@
     <nav class="tabs" role="tablist">
       <button data-view="resumen" class="active">Resumen</button>
       <button data-view="cuentos">Cuentos</button>
+      <button data-view="estadisticas">Estadísticas</button>
       <button data-view="calendario">Calendario</button>
       <button data-view="datos">Importar / exportar</button>
       <button data-view="ajustes">Ajustes</button>
@@ -38,6 +39,45 @@
         <div class="panel"><h3>Más vistos</h3><ul class="list" id="top"></ul></div>
       </div>
       <div class="panel" id="avisos"></div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section id="view-estadisticas" class="view">
+      <div class="cards" id="est-kpis"></div>
+      <div class="grid2">
+        <div class="panel"><div class="cab"><div><h3>Vistas por día</h3><p class="sub" id="g-dias-sub"></p></div></div><div id="g-dias"></div></div>
+        <div class="panel"><div class="cab"><div><h3>Evolución del canal</h3><p class="sub">Los puntos son mediciones de YouTube Studio.</p></div><select id="est-evol" aria-label="Dato de la evolución"></select></div><div id="g-evol"></div></div>
+      </div>
+      <div class="panel">
+        <div class="cab"><div><h3>Proyección hacia la monetización</h3><p class="sub">Mueve el control para probar cuánto tendrían que crecer las horas cada mes.</p></div>
+          <label class="crec">Crecimiento <input type="range" id="est-crec" min="0" max="60" step="5" value="20"><output id="est-crec-val" for="est-crec"></output></label></div>
+        <div id="g-proy"></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><div class="cab"><h3>Los 10 mejores vídeos</h3><span><select id="est-top" aria-label="Ordenar por"></select>
+          <select id="est-top-plat" aria-label="Plataforma"><option value="">Todos</option><option value="youtube">Largos</option><option value="shorts">Shorts</option><option value="tiktok">TikTok</option></select></span></div><div id="g-top"></div></div>
+        <div class="panel"><div class="cab"><div><h3>Impresiones y retención</h3><p class="sub">Vídeos largos con 20 vistas o más. Arriba a la izquierda: gustan, pero YouTube los enseña poco.</p></div></div><div id="g-disp"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h3>Por formato</h3><div id="g-formatos"></div></div>
+        <div class="panel"><h3>Vídeos publicados por semana</h3><div id="g-pubs"></div></div>
+      </div>
+      <div class="panel">
+        <h3>Datos del canal</h3>
+        <p class="hint">Cópialos de YouTube Studio → Estadísticas, mejor una vez por semana. Salvo «Vistas del día», son totales desde el inicio del canal. Rellena solo lo que tengas; si repites una fecha, se actualiza.</p>
+        <form id="f-canal" class="canal-form">
+          <label>Fecha <input type="date" name="fecha" id="canal-fecha" required></label>
+          <label>Horas de vídeos largos <input type="number" min="0" step="any" name="horas_largos"></label>
+          <label>Suscriptores <input type="number" min="0" name="suscriptores"></label>
+          <label>Vistas totales <input type="number" min="0" name="vistas"></label>
+          <label>Vistas del día <input type="number" min="0" name="vistas_dia"></label>
+          <label>Horas totales <input type="number" min="0" step="any" name="horas"></label>
+          <label>Impresiones <input type="number" min="0" name="impresiones"></label>
+          <label>CTR % <input type="number" min="0" max="100" step="any" name="ctr"></label>
+          <button class="primary">Guardar medición</button>
+        </form>
+        <div class="canal-tabla"><table class="metricas"><thead><tr><th>Fecha</th><th>Vistas del día</th><th>Vistas totales</th><th>Horas largos</th><th>Horas totales</th><th>Suscriptores</th><th>Impresiones</th><th>CTR %</th><th></th></tr></thead><tbody id="canal-filas"></tbody></table></div>
+      </div>
     </section>
 
     <!-- CUENTOS -->
@@ -137,7 +177,10 @@
     </div>
   </dialog>
 
+  <div id="viz-tip" role="tooltip"></div>
   <div id="toast" role="status"></div>
+  <script src="proyeccion.js"></script>
+  <script src="estadisticas.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

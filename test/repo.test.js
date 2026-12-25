@@ -61,3 +61,42 @@ test('exportar e importar da los mismos datos', () => {
   const strip = e => { delete e.exportado; return e; };
   assert.deepStrictEqual(strip(b.exportar()), strip(exp));
 });
+
+test('datos del canal: importa, valida, exporta y se usan en las estadísticas', () => {
+  const r = fresh();
+  const res = r.importar({ canal: [{ fecha: '2026-12-11', vistas_dia: 895, horas_largos: 88.2, suscriptores: 19 }, { fecha: 'ayer', vistas: 1 }] });
+  assert.deepStrictEqual(res.canal, { creadas: 1, actualizadas: 0 });
+  assert.strictEqual(res.errores.length, 1);
+  r.upsertCanal({ fecha: '2026-12-11', suscriptores: 20 });
+  assert.deepStrictEqual(r.exportar().canal, [{ fecha: '2026-12-11', vistas_dia: 895, horas_largos: 88.2, suscriptores: 20 }]);
+  assert.throws(() => r.upsertCanal({ fecha: '2026-12-12' }), /al menos un dato/);
+  r.importar([{ codigo: 'P1', titulo: 'C', publicaciones: [{ plataforma: 'youtube', metricas: [{ fecha: '2026-12-01', vistas: 5, ctr: 2.23 }, { fecha: '2026-12-08', vistas: 9 }] }] }]);
+  const e = r.estadisticas();
+  assert.strictEqual(e.videos[0].vistas, 9);
+  assert.strictEqual(e.videos[0].ctr, 2.23); // la última conocida, aunque falte en la medición más reciente
+  assert.deepStrictEqual(e.metas, { horas: 8000, suscriptores: 1000 });
+});
+
+test('una base de datos anterior recibe las columnas nuevas sin perder datos', () => {
+  const Database = require('better-sqlite3');
+  const file = require('path').join(require('fs').mkdtempSync(require('path').join(require('os').tmpdir(), 'cxm-')), 'a.sqlite');
+  const old = new Database(file);
+  old.exec(`CREATE TABLE metricas (id INTEGER PRIMARY KEY AUTOINCREMENT, publicacion_id INTEGER NOT NULL, fecha TEXT NOT NULL, vistas INTEGER,
+    me_gusta INTEGER, comentarios INTEGER, compartidos INTEGER, suscriptores INTEGER, retencion REAL, notas TEXT, UNIQUE (publicacion_id, fecha));
+    INSERT INTO metricas (publicacion_id, fecha, vistas) VALUES (1, '2026-12-01', 7);`);
+  old.close();
+  open(file).close();
+  const row = open(file).prepare('SELECT vistas, horas, impresiones, ctr FROM metricas').get();
+  assert.deepStrictEqual(row, { vistas: 7, horas: null, impresiones: null, ctr: null });
+});
+
+test('proyección: ritmo, metas y ventana de 365 días', () => {
+  const P = require('../public/proyeccion.js');
+  const b = P.base([{ fecha: '2026-11-25', vistas_dia: 67 }, { fecha: '2026-12-11', horas_largos: 88.2, suscriptores: 19 }, { fecha: '2026-12-19', horas_largos: 150, suscriptores: 37 }]);
+  assert.ok(Math.abs(b.ritmo - 7.725) < 1e-9);
+  const plano = P.proyectar(b, 0);
+  assert.strictEqual(plano.fechaHoras, null);
+  assert.ok(Math.abs(plano.puntos[1000].horas - 365 * 7.725) < 1e-6);
+  assert.strictEqual(P.proyectar(b, 0.2).fechaMonetizar.slice(0, 7), '2027-11');
+  assert.strictEqual(P.base([{ fecha: '2026-12-11', suscriptores: 19 }]), null);
+});
