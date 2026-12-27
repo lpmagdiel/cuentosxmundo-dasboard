@@ -83,6 +83,17 @@ CREATE TABLE IF NOT EXISTS canal (
   notas         TEXT
 );
 
+-- Datos de la cuenta de TikTok por fecha. seguidores es el total ese día; el resto es lo de ese día.
+CREATE TABLE IF NOT EXISTS canal_tiktok (
+  fecha           TEXT PRIMARY KEY,       -- YYYY-MM-DD
+  vistas_dia      INTEGER,
+  visitas_perfil  INTEGER,
+  me_gusta        INTEGER,
+  comentarios     INTEGER,
+  compartidos     INTEGER,
+  seguidores      INTEGER
+);
+
 CREATE TABLE IF NOT EXISTS ajustes (
   clave TEXT PRIMARY KEY,
   valor TEXT

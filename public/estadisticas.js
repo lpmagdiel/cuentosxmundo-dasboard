@@ -11,6 +11,8 @@ const METRICAS = {
   retencion: { nombre: 'Retención', f: v => `${dec(v)} %`, min: 20 },
   ctr: { nombre: 'Clics en la miniatura (CTR)', f: v => `${dec(v, 2)} %`, minImp: 500 },
   suscriptores: { nombre: 'Suscriptores ganados', f: v => fmtN(v) },
+  me_gusta: { nombre: 'Me gusta', f: v => fmtN(v) },
+  compartidos: { nombre: 'Veces compartido', f: v => fmtN(v) },
 };
 const EVOL = {
   vistas: { nombre: 'Vistas acumuladas', f: v => fmtN(Math.round(v)) },
@@ -161,7 +163,7 @@ function pintaKpis() {
 function pintaEvolucion() {
   const dias = est.canal.filter(r => r.vistas_dia != null);
   const el = $('#g-dias');
-  $('#g-dias-sub').textContent = dias.length ? `Del ${corta(dias[0].fecha)} al ${larga(dias[dias.length - 1].fecha)}. En YouTube, largos y Shorts.` : '';
+  $('#g-dias-sub').textContent = dias.length ? `Del ${corta(dias[0].fecha)} al ${larga(dias[dias.length - 1].fecha)}. Largos y Shorts.` : '';
   if (dias.length) {
     columnas(el, 'Vistas por día en YouTube', dias.map(r => ({ etiqueta: corta(r.fecha), valores: { v: r.vistas_dia },
       aria: `${larga(r.fecha)}: ${fmtN(r.vistas_dia)} vistas`, tip: `<small>${larga(r.fecha)}</small>${filaTip(fmtN(r.vistas_dia), 'vistas')}` })), [{ k: 'v', color: ACENTO }]);
@@ -255,6 +257,30 @@ function pintaDispersion() {
   div.innerHTML = svg(m, 'Impresiones y retención de los vídeos largos', s + textos);
 }
 
+function pintaTiktok() {
+  const dias = est.tiktok.filter(r => r.vistas_dia != null); const seg = est.tiktok.filter(r => r.seguidores != null);
+  const vids = est.videos.filter(v => v.plataforma === 'tiktok' && v.vistas != null);
+  if (!dias.length && !seg.length && !vids.length) {
+    $('#tk-kpis').innerHTML = vacio('Aún no hay datos de TikTok. Usa el botón «Importar estadísticas de TikTok».');
+    $('#panel-tk .grid2').hidden = true; return;
+  }
+  $('#panel-tk .grid2').hidden = false;
+  const vistas = sum(vids, 'vistas'); const inter = sum(vids, 'me_gusta') + sum(vids, 'comentarios') + sum(vids, 'compartidos');
+  const dato = (v, l, s) => `<div><div class="big">${v}</div><div class="lbl">${l}</div><div class="sub">${s}</div></div>`;
+  const u = seg[seg.length - 1]; const aFecha = vids.length ? `a ${larga(vids.map(v => v.fecha).sort().pop())}` : 'falta el archivo «Contenido»';
+  const semana = dias.slice(-7);
+  $('#tk-kpis').innerHTML = dato(vids.length ? fmtN(vistas) : '—', 'Vistas de los cuentos', vids.length ? `${vids.length} cuentos · ${aFecha}` : aFecha)
+    + dato(u ? fmtN(u.seguidores) : '—', 'Seguidores', u ? `a ${larga(u.fecha)}` : 'falta el archivo «Seguidores»')
+    + dato(vistas ? `${dec((100 * inter) / vistas)} %` : '—', 'Interacción', 'me gusta, comentarios y compartidos por vista')
+    + dato(semana.length ? fmtN(Math.round(sum(semana, 'vistas_dia') / semana.length)) : '—', 'Vistas al día', semana.length ? `media de los últimos ${semana.length} días con datos` : 'falta el archivo «Resumen»');
+  if (dias.length) {
+    columnas($('#g-tk-dias'), 'Vistas por día en TikTok', dias.slice(-90).map(r => ({ etiqueta: corta(r.fecha), valores: { v: r.vistas_dia }, aria: `${larga(r.fecha)}: ${fmtN(r.vistas_dia)} vistas`,
+      tip: `<small>${larga(r.fecha)}</small>${filaTip(fmtN(r.vistas_dia), 'vistas')}${[['visitas_perfil', 'visitas al perfil'], ['me_gusta', 'me gusta'], ['comentarios', 'comentarios'], ['compartidos', 'compartidos']].filter(([k]) => r[k] != null).map(([k, l]) => filaTip(fmtN(r[k]), l)).join('')}` })), [{ k: 'v', color: PLAT_COLOR.tiktok }]);
+  } else $('#g-tk-dias').innerHTML = vacio('Vienen en el archivo «Resumen» (Overview).');
+  if (seg.length > 1) lineas($('#g-tk-seg'), 'Seguidores en TikTok', [{ nombre: 'seguidores', color: PLAT_COLOR.tiktok, puntos: seg.map(r => ({ fecha: r.fecha, v: r.seguidores })) }], { f: v => fmtN(v) });
+  else $('#g-tk-seg').innerHTML = vacio('Vienen en el archivo «Seguidores» (Followers), con dos días o más.');
+}
+
 function pintaProyeccion() {
   const b = baseCanal(); const { metas } = est; const g = Number($('#est-crec').value) / 100;
   $('#est-crec-val').textContent = `+${Math.round(g * 100)} % al mes`;
@@ -290,7 +316,7 @@ function pintaCanal() {
 function pintaEstadisticas() {
   if (!est || !$('#view-estadisticas').classList.contains('active')) return;
   $('#btn-dic').hidden = est.canal.length > 0;
-  tip(); pintaKpis(); pintaEvolucion(); pintaFormatos(); pintaPublicadas(); pintaTop(); pintaDispersion(); pintaProyeccion(); pintaCanal();
+  tip(); pintaTiktok(); pintaKpis(); pintaEvolucion(); pintaFormatos(); pintaPublicadas(); pintaTop(); pintaDispersion(); pintaProyeccion(); pintaCanal();
 }
 
 function preparaEstadisticas() {
@@ -311,8 +337,9 @@ function preparaEstadisticas() {
   addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(h); h = setTimeout(pintaEstadisticas, 150); });
   $('#detalle').addEventListener('close', () => { if (vista.classList.contains('active')) loadEstadisticas(); });
   $('#btn-yt').addEventListener('click', () => $('#yt-file').click());
+  $('#btn-tk').addEventListener('click', () => $('#tk-file').click()); $('#tk-file').addEventListener('change', importaArchivos);
   $('#btn-yt-todas').addEventListener('click', () => $('#yt-todas').click());
-  $('#yt-file').addEventListener('change', importaYoutube); $('#yt-todas').addEventListener('change', importaYoutube);
+  $('#yt-file').addEventListener('change', importaArchivos); $('#yt-todas').addEventListener('change', importaArchivos);
   $('#btn-dic').addEventListener('click', async () => {
     try { await api('/cargar-diciembre', { method: 'POST' }); await loadEstadisticas(); toast('Datos de diciembre cargados'); } catch (e) { toast(e.message, true); }
   });
@@ -333,8 +360,8 @@ function preparaEstadisticas() {
   });
 }
 
-async function importaYoutube(e) {
-  const files = [...e.target.files]; const res = $('#yt-res'); const botones = [$('#btn-yt'), $('#btn-yt-todas')];
+async function importaArchivos(e) {
+  const files = [...e.target.files]; const res = $('#yt-res'); const botones = [$('#btn-yt'), $('#btn-tk'), $('#btn-yt-todas')];
   if (!files.length) return;
   botones.forEach(b => (b.disabled = true)); res.textContent = files.length > 1 ? `Importando ${files.length} archivos…` : 'Importando…';
   try {
@@ -343,14 +370,14 @@ async function importaYoutube(e) {
       r.onload = () => ok({ nombre: f.name, fecha: new Date(f.lastModified).toISOString().slice(0, 10), base64: r.result.split(',')[1] || '' });
       r.onerror = () => mal(new Error('No se pudo leer ' + f.name)); r.readAsDataURL(f);
     })));
-    const { exportaciones: xs } = await api('/importar-youtube', { method: 'POST', body: { archivos } });
+    const { exportaciones: xs } = await api('/importar-estadisticas', { method: 'POST', body: { archivos } });
     await loadEstadisticas();
     const bien = xs.filter(x => !x.error); const varias = xs.length > 1;
     const linea = r => (r.error ? `<b>No importado.</b> ${esc(r.error)}`
-      : `Datos hasta el ${larga(r.fecha)}: ${[r.videos ? `${r.emparejados} de ${r.videos} vídeos` : '', r.dias ? `vistas de ${r.dias} días` : ''].filter(Boolean).join(' y ')}.`
+      : `<b>${r.plataforma === 'tiktok' ? 'TikTok' : 'YouTube'}.</b> Datos hasta el ${larga(r.fecha)}: ${[r.videos ? `${r.emparejados} de ${r.videos} vídeos` : '', r.dias ? `vistas de ${r.dias} días` : ''].filter(Boolean).join(' y ')}.`
         + (r.aviso ? `<br><b>Aviso:</b> ${esc(r.aviso)}` : '')
         + (r.errores.length ? `<br><b>Aviso:</b> ${r.errores.map(esc).join('; ')}` : '')
-        + (r.sinCuento.length ? `<details><summary>${r.sinCuento.length} vídeos sin cuento en el panel (sí cuentan en los totales)</summary>${r.sinCuento.map(esc).join('<br>')}</details>` : ''));
+        + (r.sinCuento.length ? `<details><summary>${r.sinCuento.length} vídeos sin cuento en el panel${r.plataforma === 'tiktok' ? '' : ' (sí cuentan en los totales)'}</summary>${r.sinCuento.map(esc).join('<br>')}${r.plataforma === 'tiktok' ? '<br><i>Para reconocer uno, pega su enlace en la publicación de TikTok del cuento y vuelve a importar.</i>' : ''}</details>` : ''));
     res.innerHTML = varias ? `<b>${bien.length} de ${xs.length} exportaciones importadas</b><ul>${xs.map(x => `<li><small>${esc(x.nombre)}</small><br>${linea(x)}</li>`).join('')}</ul>` : linea(xs[0]);
     if (bien.length) toast(varias ? `${bien.length} exportaciones importadas` : 'Estadísticas importadas'); else toast('No se pudo importar', true);
   } catch (err) { res.textContent = err.message; toast('No se pudo importar', true); }

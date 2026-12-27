@@ -44,23 +44,32 @@
     <!-- ESTADÍSTICAS -->
     <section id="view-estadisticas" class="view">
       <div class="panel importar-yt">
-        <div><b>Actualiza los datos</b><p class="sub">Sube el ZIP o los CSV de YouTube Studio: Estadísticas → Modo avanzado → Contenido → periodo «Desde el principio» → flecha de descarga → .csv. Con «Subir todas» eliges varios ZIP a la vez y cada uno se guarda con su fecha.</p></div>
+        <div><b>Actualiza los datos</b><p class="sub"><b>YouTube Studio:</b> Estadísticas → Modo avanzado → Contenido → periodo «Desde el principio» → flecha de descarga → .csv</p>
+          <p class="sub"><b>TikTok Studio</b> (en el ordenador): Estadísticas → descargar datos en «Resumen», «Contenido» y «Seguidores». Elige los tres archivos a la vez.</p>
+          <p class="sub">«Subir todas» admite varios archivos de las dos plataformas a la vez.</p></div>
         <input type="file" id="yt-file" accept=".zip,.csv" multiple hidden>
-        <input type="file" id="yt-todas" accept=".zip,.csv" multiple hidden>
+        <input type="file" id="tk-file" accept=".zip,.csv,.xlsx" multiple hidden>
+        <input type="file" id="yt-todas" accept=".zip,.csv,.xlsx" multiple hidden>
         <button type="button" class="primary" id="btn-yt">Importar estadísticas de YouTube</button>
-        <button type="button" id="btn-yt-todas" title="Elige varios ZIP a la vez (Ctrl + clic). Cada uno se guarda con su fecha.">Subir todas las estadísticas</button>
+        <button type="button" class="primary" id="btn-tk">Importar estadísticas de TikTok</button>
+        <button type="button" id="btn-yt-todas" title="Elige varios archivos a la vez (Ctrl + clic), de YouTube y de TikTok. Cada exportación se guarda con su fecha.">Subir todas las estadísticas</button>
         <button type="button" id="btn-dic" hidden>Cargar los datos de diciembre</button>
         <div id="yt-res" class="result" role="status"></div>
       </div>
       <div class="cards" id="est-kpis"></div>
       <div class="grid2">
-        <div class="panel"><div class="cab"><div><h3>Vistas por día</h3><p class="sub" id="g-dias-sub"></p></div></div><div id="g-dias"></div></div>
-        <div class="panel"><div class="cab"><div><h3>Evolución del canal</h3><p class="sub">Los puntos son mediciones de YouTube Studio.</p></div><select id="est-evol" aria-label="Dato de la evolución"></select></div><div id="g-evol"></div></div>
+        <div class="panel"><div class="cab"><div><h3>Vistas por día en YouTube</h3><p class="sub" id="g-dias-sub"></p></div></div><div id="g-dias"></div></div>
+        <div class="panel"><div class="cab"><div><h3>Evolución en YouTube</h3><p class="sub">Los puntos son mediciones de YouTube Studio.</p></div><select id="est-evol" aria-label="Dato de la evolución"></select></div><div id="g-evol"></div></div>
       </div>
       <div class="panel">
         <div class="cab"><div><h3>Proyección hacia la monetización</h3><p class="sub">Mueve el control para probar cuánto tendrían que crecer las horas cada mes.</p></div>
           <label class="crec">Crecimiento <input type="range" id="est-crec" min="0" max="60" step="5" value="20"><output id="est-crec-val" for="est-crec"></output></label></div>
         <div id="g-proy"></div>
+      </div>
+      <div class="panel" id="panel-tk">
+        <h3>TikTok</h3>
+        <div class="tk-kpis" id="tk-kpis"></div>
+        <div class="grid2 sin"><div><h4 id="tk-dias-t">Vistas por día</h4><div id="g-tk-dias"></div></div><div><h4>Seguidores</h4><div id="g-tk-seg"></div></div></div>
       </div>
       <div class="grid2">
         <div class="panel"><div class="cab"><h3>Los 10 mejores vídeos</h3><span><select id="est-top" aria-label="Ordenar por"></select>

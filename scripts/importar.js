@@ -18,4 +18,5 @@ console.log(`Cuentos: ${res.cuentos.creados} nuevos, ${res.cuentos.actualizados}
 console.log(`Publicaciones: ${res.publicaciones.creadas} nuevas, ${res.publicaciones.actualizadas} actualizadas`);
 console.log(`Métricas: ${res.metricas.creadas} nuevas, ${res.metricas.actualizadas} actualizadas`);
 console.log(`Datos del canal: ${res.canal.creadas} nuevos, ${res.canal.actualizadas} actualizados`);
+console.log(`Datos de TikTok: ${res.canal_tiktok.creadas} días nuevos, ${res.canal_tiktok.actualizadas} actualizados`);
 if (res.errores.length) { console.log('Avisos:'); res.errores.forEach(e => console.log('  - ' + e)); }

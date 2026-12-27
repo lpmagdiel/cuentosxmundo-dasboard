@@ -5,7 +5,7 @@ const { ValidationError } = require('./repo');
 
 const MAX = 50 * 1024 * 1024;
 
-function unzip(buf) {
+function unzip(buf, filtro = /\.csv$/i) {
   let e = buf.length - 22;
   while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
   if (e < 0) throw new ValidationError('El ZIP está dañado o incompleto.');
@@ -17,7 +17,7 @@ function unzip(buf) {
     const ln = buf.readUInt16LE(p + 28); const lx = buf.readUInt16LE(p + 30); const lc = buf.readUInt16LE(p + 32);
     const local = buf.readUInt32LE(p + 42); const nombre = buf.toString('utf8', p + 46, p + 46 + ln);
     p += 46 + ln + lx + lc;
-    if (!/\.csv$/i.test(nombre)) continue;
+    if (!filtro.test(nombre)) continue;
     const ini = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
     const datos = buf.subarray(ini, ini + tam);
     if (metodo !== 0 && metodo !== 8) throw new ValidationError('El ZIP usa una compresión que no se puede leer.');
@@ -115,7 +115,7 @@ function leer(archivos) {
   for (const a of archivos) {
     const fs = String(a.nombre).match(/\d{4}-\d{2}-\d{2}/g); if (fs) nombreFecha = fs[fs.length - 1];
     if (/^\d{4}-\d{2}-\d{2}$/.test(a.fecha || '')) archivoFecha = a.fecha;
-    if (/\.xlsx?$/i.test(a.nombre)) throw new ValidationError('Es un Excel. En YouTube Studio elige «Valores separados por comas (.csv)».');
+    if (/\.xlsx?$/i.test(a.nombre)) throw new ValidationError('No reconozco este Excel. Si es de YouTube Studio, descárgalo como «Valores separados por comas (.csv)».');
     if (esZip(a)) csvs.push(...unzip(a.datos));
     else csvs.push(a);
   }
@@ -127,7 +127,7 @@ function leer(archivos) {
     if (c.titulo !== undefined && c.fecha === undefined && c.vistas !== undefined) tabla = { f: f.slice(1), c };
     else if (c.fecha !== undefined && c.vistas !== undefined && c.titulo === undefined) dias = { f: f.slice(1), c };
   }
-  if (!tabla && !dias) throw new ValidationError('No encuentro estadísticas de vídeos en el archivo. Usa el ZIP que descarga YouTube Studio en Modo avanzado → pestaña Contenido.');
+  if (!tabla && !dias) throw new ValidationError('No encuentro estadísticas en el archivo. Usa el ZIP de YouTube Studio (Modo avanzado → Contenido) o los archivos de TikTok Studio (Content, Overview y Followers).');
 
   const canal = [];
   if (dias) for (const r of dias.f) {
@@ -199,35 +199,4 @@ function aplicar(repo, { tabla, canal, dia, inicio }) {
 
 const importarYoutube = (repo, archivos) => aplicar(repo, leer(archivos));
 
-// Reparte los archivos en exportaciones: cada ZIP es una; los CSV sueltos se juntan por el «(1)», «(2)»… del nombre.
-function separar(archivos) {
-  const grupos = new Map();
-  archivos.forEach((a, i) => {
-    const m = String(a.nombre).match(/\((\d+)\)\.csv$/i);
-    const k = esZip(a) ? `zip${i}` : /\.csv$/i.test(a.nombre) ? `csv${m ? m[1] : ''}` : `otro${i}`;
-    if (!grupos.has(k)) grupos.set(k, []);
-    grupos.get(k).push(a);
-  });
-  return [...grupos.values()];
-}
-
-/** Importa una o varias exportaciones, de la más antigua a la más reciente. Si una falla, sigue con las demás. */
-function importarVarias(repo, archivos) {
-  const leidas = separar(archivos).map(g => {
-    const nombre = g.map(a => a.nombre).join(' + ');
-    try { return { nombre, datos: leer(g) }; } catch (e) {
-      if (!(e instanceof ValidationError) && !(e instanceof RangeError) && !String(e.code).startsWith('Z_')) throw e;
-      return { nombre, error: e instanceof ValidationError ? e.message : 'El archivo está dañado o incompleto.' };
-    }
-  });
-  leidas.sort((a, b) => (a.datos ? a.datos.dia : '9') < (b.datos ? b.datos.dia : '9') ? -1 : 1);
-  return { exportaciones: leidas.map(({ nombre, datos, error }) => {
-    if (error) return { nombre, error };
-    try { return { nombre, ...aplicar(repo, datos) }; } catch (e) {
-      if (!(e instanceof ValidationError)) throw e;
-      return { nombre, error: e.message };
-    }
-  }) };
-}
-
-module.exports = { importarYoutube, importarVarias, parseCSV, num, fecha };
+module.exports = { importarYoutube, leer, aplicar, esZip, unzip, parseCSV, norm, num, fecha, suma, sinNulos };

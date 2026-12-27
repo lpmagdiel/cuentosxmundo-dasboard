@@ -145,7 +145,7 @@ a5,Vídeo de otra cosa,"Dec 10, 2026",400,10,1,,34,0
 });
 
 test('importa varias exportaciones a la vez, ordenadas por fecha y sin parar por una mala', () => {
-  const { importarVarias } = require('../src/youtube');
+  const { importarVarias } = require('../src/estadisticas');
   const r = fresh();
   r.importar([{ codigo: 'P1', titulo: 'Caperucita Roja' }]);
   const tabla = (v, h, s) => Buffer.from(`Contenido,Título del vídeo,Hora de publicación del vídeo,Duración,Visualizaciones,Tiempo de visualización (horas),Suscriptores\nTotal,,,,${v},${h},${s}\na,Caperucita Roja 🐺 Cuento completo,"Nov 25, 2026",394,${v},${h},${s}\n`);
@@ -164,4 +164,35 @@ test('importa varias exportaciones a la vez, ordenadas por fecha y sin parar por
   assert.strictEqual(e.canal[e.canal.length - 1].vistas_dia, 70);
   assert.strictEqual(e.videos[0].vistas, 300);
   assert.strictEqual(r.getCuento('P1').publicaciones[0].metricas.length, 2);
+});
+
+test('importa TikTok Studio junto con YouTube, por descripción, enlace o nombre', () => {
+  const { importarVarias } = require('../src/estadisticas');
+  const { fechaTk } = require('../src/tiktok');
+  assert.deepStrictEqual(['December 19', '19 de diciembre', '2 ene', '2026-12-19', '12/19/2026', '46375'].map(x => fechaTk(x, '2026-12-27')), ['2026-12-19', '2026-12-19', '2026-01-02', '2026-12-19', '2026-12-19', '2026-12-19']);
+  assert.strictEqual(fechaTk('December 30', '2027-01-03'), '2026-12-30');
+  const r = fresh();
+  r.importar(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'datos', 'inicial.json'), 'utf8')));
+  r.upsertPublicacion('O2', 'tiktok', { url: 'https://www.tiktok.com/@cuentosxmundo/video/77' });
+  const a = (nombre, t) => ({ nombre, fecha: '2026-12-27', datos: Buffer.from('\uFEFF' + t) });
+  const u = 'https://www.tiktok.com/@cuentosxmundo/video/';
+  const desc = r.exportar().cuentos.find(c => c.codigo === 'O1').publicaciones.find(p => p.plataforma === 'tiktok').descripcion;
+  const archivos = [
+    a('Content.csv', `Time,Video title,Video link,Post time,Total likes,Total comments,Total shares,Total views\nDecember 27,"${desc.slice(0, 60)}",${u}11,November 27,10,2,3,500\nDecember 27,texto cambiado,${u}77,December 1,4,0,1,100\nDecember 27,Los tres cerditos 🐷 #cuentos,${u}12,November 28,1,0,0,50\nDecember 27,Otra cosa,${u}13,December 2,0,0,0,9\n`),
+    a('Overview.csv', 'Date,Video Views,Profile Views,Likes,Comments,Shares\nDecember 25,30,2,1,0,0\nDecember 26,45,3,2,1,0\n'),
+    a('FollowerHistory.csv', 'Date,Followers,Difference in followers from previous day\nDecember 25,20,1\nDecember 26,22,2\n'),
+    a('FollowerGender.csv', 'Gender,Distribution\nMale,0.4\n'),
+    a('Totales.csv', 'Fecha,Visualizaciones\n2026-12-25,700\n2026-12-26,650\n'),
+  ];
+  const { exportaciones: x } = importarVarias(r, archivos);
+  assert.deepStrictEqual(x.map(e => [e.plataforma, e.error]), [['youtube', undefined], ['tiktok', undefined]]);
+  assert.deepStrictEqual([x[1].videos, x[1].emparejados, x[1].dias, x[1].sinCuento], [4, 3, 2, ['Otra cosa']]);
+  const e = r.estadisticas();
+  const v = c => e.videos.find(y => y.codigo === c && y.plataforma === 'tiktok');
+  assert.deepStrictEqual([v('O1').vistas, v('O1').me_gusta, v('O1').fecha_publicada, v('O2').vistas, v('P4').vistas], [500, 10, '2026-11-27', 100, 50]);
+  assert.deepStrictEqual(e.tiktok[1], { fecha: '2026-12-26', vistas_dia: 45, visitas_perfil: 3, me_gusta: 2, comentarios: 1, compartidos: 0, seguidores: 22 });
+  assert.strictEqual(e.canal.length, 2); // TikTok no se mezcla con el canal de YouTube
+  importarVarias(r, archivos);
+  assert.strictEqual(r.estadisticas().tiktok.length, 2);
+  assert.strictEqual(r.exportar().canal_tiktok.length, 2);
 });

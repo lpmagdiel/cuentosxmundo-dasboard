@@ -8,7 +8,8 @@ const PUB_FIELDS = ['estado', 'titulo', 'descripcion', 'etiquetas', 'capitulos',
   'fecha_programada', 'fecha_publicada', 'url', 'notas'];
 const MET_FIELDS = ['vistas', 'me_gusta', 'comentarios', 'compartidos', 'suscriptores', 'retencion', 'horas', 'impresiones', 'ctr', 'notas'];
 const CANAL_FIELDS = ['vistas_dia', 'vistas', 'horas_largos', 'horas', 'suscriptores', 'impresiones', 'ctr', 'notas'];
-const ENTEROS = ['vistas', 'vistas_dia', 'me_gusta', 'comentarios', 'compartidos', 'suscriptores', 'impresiones'];
+const TIKTOK_FIELDS = ['vistas_dia', 'visitas_perfil', 'me_gusta', 'comentarios', 'compartidos', 'seguidores'];
+const ENTEROS = ['visitas_perfil', 'seguidores', 'vistas', 'vistas_dia', 'me_gusta', 'comentarios', 'compartidos', 'suscriptores', 'impresiones'];
 
 class ValidationError extends Error {}
 
@@ -59,6 +60,8 @@ function numeros(data) {
   }
   return data;
 }
+
+const sinNulos = r => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null));
 
 function makeRepo(db) {
   const q = {
@@ -138,16 +141,19 @@ function makeRepo(db) {
     return { accion: 'creado', id: r.lastInsertRowid };
   }
 
-  function upsertCanal(input) {
+  function upsertDia(tabla, campos, input) {
     const fecha = validFecha(input && input.fecha);
-    const data = numeros(pick(input, CANAL_FIELDS));
+    const data = numeros(pick(input, campos));
     const keys = Object.keys(data);
     if (!keys.length) throw new ValidationError('Escribe al menos un dato del canal (vistas, horas, suscriptores…).');
-    const existing = db.prepare('SELECT fecha FROM canal WHERE fecha = ?').get(fecha);
-    if (existing) db.prepare(`UPDATE canal SET ${keys.map(k => `${k} = @${k}`).join(', ')} WHERE fecha = @fecha`).run({ fecha, ...data });
-    else db.prepare(`INSERT INTO canal (fecha,${keys.join(',')}) VALUES (@fecha,${keys.map(k => '@' + k).join(',')})`).run({ fecha, ...data });
+    const existing = db.prepare(`SELECT fecha FROM ${tabla} WHERE fecha = ?`).get(fecha);
+    if (existing) db.prepare(`UPDATE ${tabla} SET ${keys.map(k => `${k} = @${k}`).join(', ')} WHERE fecha = @fecha`).run({ fecha, ...data });
+    else db.prepare(`INSERT INTO ${tabla} (fecha,${keys.join(',')}) VALUES (@fecha,${keys.map(k => '@' + k).join(',')})`).run({ fecha, ...data });
     return { accion: existing ? 'actualizado' : 'creado', fecha };
   }
+  const upsertCanal = input => upsertDia('canal', CANAL_FIELDS, input);
+  const upsertTiktok = input => upsertDia('canal_tiktok', TIKTOK_FIELDS, input);
+  const listTiktok = () => db.prepare('SELECT * FROM canal_tiktok ORDER BY fecha').all();
   const listCanal = () => db.prepare('SELECT * FROM canal ORDER BY fecha').all();
 
   // Raw data for the Estadísticas tab. For each publication, the most recent known value of every metric.
@@ -167,7 +173,7 @@ function makeRepo(db) {
       WHERE estado = 'publicado' AND fecha_publicada IS NOT NULL ORDER BY fecha_publicada`).all();
     const aj = getAjustes();
     const meta = (k, def) => (Number(aj[k]) > 0 ? Number(aj[k]) : def);
-    return { canal: listCanal(), videos: [...videos.values()], publicadas,
+    return { canal: listCanal(), tiktok: listTiktok(), videos: [...videos.values()], publicadas,
       metas: { horas: meta('meta_horas', 8000), suscriptores: meta('meta_suscriptores', 1000) } };
   }
 
@@ -265,15 +271,16 @@ function makeRepo(db) {
     if (typeof payload === 'string') payload = JSON.parse(payload);
     let cuentos; let ajustes;
     const canal = payload && Array.isArray(payload.canal) ? payload.canal : [];
+    const tiktok = payload && Array.isArray(payload.canal_tiktok) ? payload.canal_tiktok : [];
     if (Array.isArray(payload)) cuentos = payload;
     else if (payload && Array.isArray(payload.cuentos)) { cuentos = payload.cuentos; ajustes = payload.ajustes; }
     else if (payload && payload.codigo) cuentos = [payload];
-    else if (payload && (payload.ajustes || canal.length)) { cuentos = []; ajustes = payload.ajustes; }
+    else if (payload && (payload.ajustes || canal.length || tiktok.length)) { cuentos = []; ajustes = payload.ajustes; }
     else throw new ValidationError('El JSON no tiene el formato esperado: necesita una lista «cuentos» (o un cuento con «codigo»).');
 
-    const res = { cuentos: { creados: 0, actualizados: 0 }, publicaciones: { creadas: 0, actualizadas: 0 }, metricas: { creadas: 0, actualizadas: 0 }, canal: { creadas: 0, actualizadas: 0 }, ajustes: 0, errores: [] };
+    const res = { cuentos: { creados: 0, actualizados: 0 }, publicaciones: { creadas: 0, actualizadas: 0 }, metricas: { creadas: 0, actualizadas: 0 }, canal: { creadas: 0, actualizadas: 0 }, canal_tiktok: { creadas: 0, actualizadas: 0 }, ajustes: 0, errores: [] };
     const tx = db.transaction(() => {
-      if (modo === 'reemplazar') { db.prepare('DELETE FROM metricas').run(); db.prepare('DELETE FROM publicaciones').run(); db.prepare('DELETE FROM cuentos').run(); db.prepare('DELETE FROM canal').run(); }
+      if (modo === 'reemplazar') { db.prepare('DELETE FROM metricas').run(); db.prepare('DELETE FROM publicaciones').run(); db.prepare('DELETE FROM cuentos').run(); db.prepare('DELETE FROM canal').run(); db.prepare('DELETE FROM canal_tiktok').run(); }
       cuentos.forEach((c, i) => {
         const label = c && c.codigo ? c.codigo : `#${i + 1}`;
         try {
@@ -294,12 +301,14 @@ function makeRepo(db) {
           res.errores.push(`${label}: ${e.message}`);
         }
       });
-      for (const m of canal) {
-        try {
-          if (upsertCanal(m).accion === 'creado') res.canal.creadas++; else res.canal.actualizadas++;
-        } catch (e) {
-          if (!(e instanceof ValidationError)) throw e;
-          res.errores.push(`canal ${(m && m.fecha) || '(sin fecha)'}: ${e.message}`);
+      for (const [filas, guardar, cuenta, nombre] of [[canal, upsertCanal, res.canal, 'canal'], [tiktok, upsertTiktok, res.canal_tiktok, 'canal_tiktok']]) {
+        for (const m of filas) {
+          try {
+            if (guardar(m).accion === 'creado') cuenta.creadas++; else cuenta.actualizadas++;
+          } catch (e) {
+            if (!(e instanceof ValidationError)) throw e;
+            res.errores.push(`${nombre} ${(m && m.fecha) || '(sin fecha)'}: ${e.message}`);
+          }
         }
       }
       if (ajustes) { setAjustes(ajustes, { replace: modo === 'reemplazar' }); res.ajustes = Object.keys(ajustes).length; }
@@ -326,7 +335,7 @@ function makeRepo(db) {
       return out;
     });
     return { formato: 'cuentosxmundo-dashboard', version: 1, exportado: new Date().toISOString(), ajustes: getAjustes(),
-      canal: listCanal().map(r => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null))), cuentos };
+      canal: listCanal().map(sinNulos), canal_tiktok: listTiktok().map(sinNulos), cuentos };
   }
 
   return { upsertCuento, upsertPublicacion, upsertMetrica, getCuento, listCuentos, deleteCuento, resumen, calendario,

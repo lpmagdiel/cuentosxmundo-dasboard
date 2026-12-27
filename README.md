@@ -21,7 +21,7 @@ Abre **http://localhost:4321**. Para usar otro puerto: `PORT=5000 npm start`. Pa
 ## Qué hay en el panel
 
 - **Resumen:** totales, vídeos listos sin publicar, próximas publicaciones, últimas publicadas, más vistos y notas (saldo de ElevenLabs…).
-- **Estadísticas:** indicadores del canal, vistas por día, evolución, los 10 mejores vídeos, impresiones frente a retención, comparación por formato, publicaciones por semana y **proyección hacia la monetización** (horas y suscriptores según el crecimiento mensual que elijas). El botón **Importar estadísticas de YouTube** lee el ZIP o los CSV de YouTube Studio (Estadísticas → Modo avanzado → Contenido → periodo «Desde el principio» → descargar .csv) y empareja cada vídeo con su cuento por el enlace o el título. Con **Subir todas las estadísticas** se eligen varios ZIP a la vez y cada uno se guarda con su fecha. Si una exportación no cubre todo el canal, solo se guardan sus vistas diarias. Abajo se pueden anotar mediciones a mano.
+- **Estadísticas:** indicadores del canal, vistas por día, evolución, los 10 mejores vídeos, impresiones frente a retención, comparación por formato, publicaciones por semana y **proyección hacia la monetización** (horas y suscriptores según el crecimiento mensual que elijas). El botón **Importar estadísticas de YouTube** lee el ZIP o los CSV de YouTube Studio (Estadísticas → Modo avanzado → Contenido → periodo «Desde el principio» → descargar .csv) y empareja cada vídeo con su cuento por el enlace o el título. El botón **Importar estadísticas de TikTok** lee los archivos de TikTok Studio (Content, Overview y Followers, en CSV, Excel o ZIP) y empareja cada vídeo por el enlace, la descripción guardada o el nombre del cuento. Con **Subir todas las estadísticas** se eligen varios archivos de las dos plataformas a la vez y cada exportación se guarda con su fecha. Si una exportación no cubre todo el canal, solo se guardan sus vistas diarias. Abajo se pueden anotar mediciones a mano.
 - **Cuentos:** tabla con todos los cuentos (O = Aprende con Tico, P = populares), filtros por serie, estado y texto. Cada fila muestra si está publicado en TikTok, Shorts y YouTube (✓ publicado, ⏱ programado).
 - **Ficha de cada cuento:** datos del cuento y una pestaña por plataforma con sus textos (con botones «Copiar» y contador de caracteres), estado, fechas, enlace y métricas (vistas, me gusta, comentarios, compartidos, suscriptores ganados, retención).
 - **Calendario:** todas las publicaciones con fecha, por meses. Lo programado con la fecha ya pasada sale marcado en rojo claro.
@@ -66,6 +66,10 @@ Cuando un cuento está publicado en las tres plataformas, su estado pasa solo a 
   "canal": [                             // datos del canal de YouTube, por fecha (opcional)
     { "fecha": "2026-12-28", "vistas_dia": 640, "vistas": 18000, "horas_largos": 210, "horas": 245,
       "suscriptores": 52, "impresiones": 400000, "ctr": 1.5 }
+  ],
+  "canal_tiktok": [                      // datos de la cuenta de TikTok, por fecha (opcional)
+    { "fecha": "2026-12-28", "vistas_dia": 300, "visitas_perfil": 12, "me_gusta": 20, "comentarios": 1,
+      "compartidos": 3, "seguidores": 80 }
   ],
   "ajustes": { "saldo_elevenlabs": "…" }
 }
@@ -122,7 +126,7 @@ Todo lo que hace el panel se puede hacer por HTTP (JSON):
 | POST | `/api/publicaciones/:id/metricas` | Añade o sustituye la medición de una fecha |
 | DELETE | `/api/metricas/:id` | Borra una medición |
 | GET | `/api/estadisticas` | Datos de la pestaña Estadísticas |
-| POST | `/api/importar-youtube` | Importa la exportación de YouTube Studio (archivos en base64) |
+| POST | `/api/importar-estadisticas` | Importa exportaciones de YouTube Studio y TikTok Studio (archivos en base64) |
 | POST | `/api/canal` | Añade o actualiza los datos del canal de una fecha |
 | DELETE | `/api/canal/:fecha` | Borra los datos del canal de una fecha |
 | GET | `/api/calendario` | Publicaciones con fecha |
